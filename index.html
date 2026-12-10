@@ -4,207 +4,293 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iván Fernández · Portafolio</title>
-<meta name="description" content="Iván Andrés Fernández Andrade, desarrollador de software full stack (PHP / Laravel) en Barranquilla. Sistemas en producción con capturas reales y demos interactivas.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1424'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%235B8CFF' text-anchor='middle'%3EIF%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Iván Andrés Fernández Andrade, desarrollador full stack (PHP / Laravel) en Barranquilla. Sistemas en producción para atención ciudadana, contact center, logística y comercio, con capturas reales y demos interactivas.">
+<meta name="theme-color" content="#0F1523">
+<link rel="icon" type="image/svg+xml" href="img/tilo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,100,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: cada sistema es una fila "ficha + visor" (texto a la izquierda, capturas/demos a la derecha) sobre una cuadrícula de puntos */
+/* Portafolio de Iván Fernández.
+   Identidad: la geometría de la «F» de Ferand y de Tilo (bloques, esquina cortada a 45° con una luz),
+   violeta de Ferand sobre azul noche. Cada sistema tiene su «luz» (--luz), la misma que toma Tilo al pasar por él. */
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --sunk:#EDF1F6; --ink:#0B1424; --ink-2:#2A3648; --muted:#5D6B7D; --line:#DCE3EB;
-  --accent:#2357F5; --accent-ink:#FFFFFF; --soft:#E6EDFF; --glow:#7FA2FF;
-  --ok:#0B9A5D; --ok-soft:#DCF4E8; --warn:#AE7409; --warn-soft:#FBF0D5; --bad:#C93838; --bad-soft:#FBE3E3;
-  --dot:rgba(11,20,36,.07);
-  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --noche:#0F1523; --violeta:#5F44FB; --niebla:#EEF0F6;
+  --bg:#EEF0F6; --surface:#FFFFFF; --sunk:#E6E9F1; --ink:#0F1523; --ink-2:#2B3447; --muted:#5A6378; --line:#D6DAE5;
+  --accent:#5F44FB; --accent-ink:#FFFFFF; --soft:#E9E5FF; --glow:#A797FF;
+  --ok:#0E8A55; --ok-soft:#DBF2E6; --warn:#A86B00; --warn-soft:#FBEFD3; --bad:#C2362F; --bad-soft:#FBE2E0;
+  --luz:var(--violeta);
+  --f-display:"Archivo",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --r:12px; --shadow:0 1px 2px rgba(11,20,36,.05),0 12px 32px -12px rgba(11,20,36,.18);
+  --r:8px; --corte:30px;
+  --shadow:0 1px 2px rgba(15,21,35,.06),0 14px 34px -16px rgba(15,21,35,.22);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080E18; --surface:#0F1826; --sunk:#0B131F; --ink:#E7EDF5; --ink-2:#C2CCD9; --muted:#8B9AAD; --line:#1E2B3D;
-  --accent:#6E95FF; --accent-ink:#06101F; --soft:#14223D; --glow:#3D63D6;
-  --ok:#3CCB8A; --ok-soft:#0F2A1F; --warn:#F0B54A; --warn-soft:#2B2210; --bad:#F07171; --bad-soft:#2E1515;
-  --dot:rgba(231,237,245,.06); --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7); color-scheme:dark}}
+  --bg:#0A0F1A; --surface:#111A2B; --sunk:#0D1422; --ink:#E9ECF4; --ink-2:#C4CBDA; --muted:#8C96AB; --line:#1F2A3F;
+  --accent:#8C7BFF; --accent-ink:#0A0F1A; --soft:#1C1A3D; --glow:#5F44FB;
+  --ok:#3DCB8B; --ok-soft:#0F2A1F; --warn:#F0B54A; --warn-soft:#2B2210; --bad:#F07171; --bad-soft:#2E1515;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.75); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#080E18; --surface:#0F1826; --sunk:#0B131F; --ink:#E7EDF5; --ink-2:#C2CCD9; --muted:#8B9AAD; --line:#1E2B3D;
-  --accent:#6E95FF; --accent-ink:#06101F; --soft:#14223D; --glow:#3D63D6;
-  --ok:#3CCB8A; --ok-soft:#0F2A1F; --warn:#F0B54A; --warn-soft:#2B2210; --bad:#F07171; --bad-soft:#2E1515;
-  --dot:rgba(231,237,245,.06); --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7); color-scheme:dark}
+  --bg:#0A0F1A; --surface:#111A2B; --sunk:#0D1422; --ink:#E9ECF4; --ink-2:#C4CBDA; --muted:#8C96AB; --line:#1F2A3F;
+  --accent:#8C7BFF; --accent-ink:#0A0F1A; --soft:#1C1A3D; --glow:#5F44FB;
+  --ok:#3DCB8B; --ok-soft:#0F2A1F; --warn:#F0B54A; --warn-soft:#2B2210; --bad:#F07171; --bad-soft:#2E1515;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.75); color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;
-  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;background-attachment:fixed}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
-a{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:3px}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-h1,h2,h3,h4{font-family:var(--f-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500}
-.label{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.label{font-size:13px;color:var(--muted);font-weight:600}
+
+/* Corte a 45°: la firma de la identidad. El triángulo de luz va separado del corte, como en Tilo. */
+.cut{position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--corte)),calc(100% - var(--corte)) 100%,0 100%)}
+.cut-luz{position:relative}
+.cut-luz::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--corte) * .62);height:calc(var(--corte) * .62);background:var(--luz);clip-path:polygon(100% 0,100% 100%,0 100%);transition:background .4s}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:17px;white-space:nowrap}
-.mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.02em}
-.nav nav{display:flex;align-items:center;gap:22px}
-.nav nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16.5px;font-variation-settings:"wdth" 112;white-space:nowrap}
+.mark{--corte:9px;width:34px;height:34px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;font-variation-settings:"wdth" 120}
+.nav nav{display:flex;align-items:center;gap:24px}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
 .nav nav a:hover{color:var(--ink)}
-.icon-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.icon-btn{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
 .icon-btn svg{width:17px;height:17px}
 
 /* hero */
-.hero{padding-block:64px 40px;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:start}
-.hero h1{font-size:clamp(42px,6.4vw,78px);line-height:.98;font-weight:800;margin-top:14px}
-.hero h1 span{display:block;color:var(--muted);font-weight:700}
-.lede{font-size:18px;color:var(--ink-2);max-width:58ch;margin:22px 0 0}
-.lede b{color:var(--ink)}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.btn-l{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn-l:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn-l.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn-l svg{width:16px;height:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-.stats div{padding:16px 16px 14px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font-family:var(--f-display);font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.stats span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:72px 56px}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.9;font-weight:850;font-variation-settings:"wdth" 125;letter-spacing:-.035em}
+.hero h1 span{display:block}
+.rol{margin:22px 0 0;font-size:clamp(19px,1.8vw,23px);font-weight:600;color:var(--ink-2);font-variation-settings:"wdth" 108;max-width:30ch;line-height:1.3}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:56ch;margin:18px 0 0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn-l{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:8px;font-weight:650;font-size:15.5px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-l:hover{border-color:var(--ink)}
+.btn-l.pri{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+.btn-l.pri:hover{background:#4E33F0}
+.btn-l svg{width:17px;height:17px}
 
-.git{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}
-.git-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.git h3{font-size:19px}
-.git p{color:var(--muted);font-size:13.5px;margin:6px 0 14px}
+/* tarjeta de Tilo en el hero */
+.guia{--corte:46px;background:var(--noche);color:#E9ECF4;padding:30px 30px 34px;min-height:420px;display:flex;flex-direction:column;gap:22px}
+.guia-top{display:flex;align-items:center;gap:16px}
+.guia .tilo{width:84px;--tilo-cuerpo:#FFFFFF}
+.guia-top b{display:block;font-size:20px;font-variation-settings:"wdth" 115}
+.guia-top small{color:#A3ACC0;font-size:14px}
+.dicho{font-size:19px;line-height:1.5;min-height:5.2em;max-width:34ch}
+.dicho .cursor{display:inline-block;width:2px;height:1em;background:var(--glow);vertical-align:-2px;margin-left:2px;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.opciones button{background:transparent;border:1px solid #3A4560;color:#E9ECF4;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14.5px}
+.opciones button:hover{border-color:var(--glow);background:#18213A}
+.opciones button .n{color:#A3ACC0;font-weight:500;margin-left:4px}
+
+/* cifras + actividad */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:8px}
+.cifras div{padding:18px 18px 0 0}
+.cifras b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1;font-variation-settings:"wdth" 118;font-variant-numeric:tabular-nums}
+.cifras span{display:block;color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.35;max-width:20ch}
+.git{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.git-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.git h3{font-size:18px;font-variation-settings:"wdth" 110}
+.git p{color:var(--muted);font-size:14.5px;margin:4px 0 14px}
 .heat-wrap{overflow-x:auto;padding-bottom:4px}
-.heat-g{display:grid;grid-auto-flow:column;grid-template-rows:14px repeat(7,11px);gap:3px;width:max-content}
-.heat-g i{width:11px;height:11px;border-radius:3px;background:var(--sunk);border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.heat-g i[data-l="1"]{background:color-mix(in srgb,var(--accent) 28%,var(--sunk));border-color:transparent}
-.heat-g i[data-l="2"]{background:color-mix(in srgb,var(--accent) 52%,var(--sunk));border-color:transparent}
-.heat-g i[data-l="3"]{background:color-mix(in srgb,var(--accent) 78%,var(--sunk));border-color:transparent}
-.heat-g i[data-l="4"]{background:var(--accent);border-color:transparent}
-.heat-g em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap;height:14px;line-height:14px;width:11px;overflow:visible}
-.heat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.heat-g{display:grid;grid-auto-flow:column;grid-template-rows:14px repeat(7,15px);gap:3px;width:max-content}
+.heat-g i{width:15px;height:15px;border-radius:2px;background:var(--sunk)}
+.heat-g i[data-l="1"]{background:color-mix(in srgb,var(--violeta) 28%,var(--sunk))}
+.heat-g i[data-l="2"]{background:color-mix(in srgb,var(--violeta) 52%,var(--sunk))}
+.heat-g i[data-l="3"]{background:color-mix(in srgb,var(--violeta) 78%,var(--sunk))}
+.heat-g i[data-l="4"]{background:var(--violeta)}
+.heat-g em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;height:14px;line-height:14px;width:15px;overflow:visible}
+.heat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;color:var(--muted);gap:10px;flex-wrap:wrap}
 .legend{display:flex;align-items:center;gap:4px}
-.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.repos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
-.chip{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);white-space:nowrap}
-.chip b{color:var(--ink);font-weight:600}
-
-.jump{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 8px}
-.jump a{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);text-decoration:none;font-weight:500;transition:.15s}
-.jump a:hover{border-color:var(--accent);color:var(--accent)}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.repos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.chip{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);white-space:nowrap;font-weight:500}
+.chip b{color:var(--ink);font-weight:700}
 
 /* secciones */
-section{padding-block:56px}
-.sec-head{max-width:760px;margin-bottom:8px}
-.sec-head h2{font-size:clamp(32px,4.2vw,48px);font-weight:800;margin-top:10px}
-.sec-head p{color:var(--muted);font-size:16.5px;margin:12px 0 0}
-.note-strip{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:11px;background:var(--soft);color:var(--ink-2);font-size:14px;max-width:760px}
-.note-strip svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:2px}
+section{padding-block:72px}
+.sec-head{max-width:780px}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px);font-weight:850;line-height:1;font-variation-settings:"wdth" 122;letter-spacing:-.025em}
+.sec-head p{color:var(--muted);font-size:17px;margin:16px 0 0;max-width:62ch}
+
+/* filtro e índice de sistemas */
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.filtro button{border:1px solid var(--line);background:var(--surface);padding:9px 15px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.filtro button .n{color:var(--muted);font-weight:500;margin-left:5px}
+.filtro button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filtro button[aria-pressed="true"] .n{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.indice{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.indice li{border-bottom:1px solid var(--line)}
+.indice a{display:grid;grid-template-columns:12px 1fr;gap:4px 12px;padding:14px 16px 14px 0;text-decoration:none;color:var(--ink)}
+.indice a::before{content:"";grid-row:span 2;width:10px;height:10px;margin-top:7px;background:var(--l);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.indice b{font-weight:700;font-size:16px;font-variation-settings:"wdth" 108}
+.indice span{color:var(--muted);font-size:14px;line-height:1.35}
+.indice a:hover b{color:var(--accent)}
 
 /* proyecto */
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;padding-block:52px;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-block:64px;border-top:1px solid var(--line)}
 .proj:first-of-type{border-top:0}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
-.badge{font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.badge{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--sunk);color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:7px}
 .badge.ok{background:var(--ok-soft);color:var(--ok)}
-.badge.ok::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .badge.acc{background:var(--soft);color:var(--accent)}
 .badge.warn{background:var(--warn-soft);color:var(--warn)}
-.proj h3{font-size:clamp(28px,3vw,38px);font-weight:800;margin-top:14px;line-height:1.05}
-.client{color:var(--muted);font-size:14.5px;margin-top:6px}
-.proj .desc{font-size:16.5px;color:var(--ink-2);margin:18px 0 0}
-.points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.points li{position:relative;padding-left:24px;color:var(--ink-2);font-size:15px}
-.points li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--f-mono)}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.proj h3{font-size:clamp(30px,3.2vw,42px);font-weight:850;margin-top:16px;line-height:1;font-variation-settings:"wdth" 118;letter-spacing:-.02em}
+.client{color:var(--muted);font-size:15px;margin-top:10px}
+.proj .desc{font-size:17px;color:var(--ink-2);margin:20px 0 0}
+.points{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.points li{position:relative;padding-left:24px;color:var(--ink-2);font-size:15.5px}
+.points li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;background:var(--l,var(--accent));clip-path:polygon(100% 0,100% 100%,0 100%)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
 .viewer{min-width:0}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--sunk);border:1px solid var(--line)}
-.tabs button{border:0;background:none;padding:7px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(11,20,36,.12)}
-.vmeta{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 10px;display:flex;align-items:center;gap:8px}
-.vmeta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);position:relative}
-.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:9px;background:var(--sunk);border:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 15px;border-radius:6px;cursor:pointer;font-weight:650;font-size:14.5px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,21,35,.14)}
+.vmeta{font-size:14px;color:var(--muted);margin:14px 0 10px}
+.frame{--corte:34px;background:var(--line);padding:1px;margin-right:0}
+.frame-in{--corte:33px;background:var(--surface);position:relative}
+.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk)}
 .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.chrome span{margin-left:10px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 10px;flex:1;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chrome button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:500}
+.chrome span{margin-left:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:2px 10px;flex:1;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chrome button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600}
 .shot{position:relative;background:var(--sunk);aspect-ratio:16/10;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;cursor:zoom-in}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .shot.tall img{width:auto;height:100%;object-fit:contain}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);opacity:0;transition:opacity .2s}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);opacity:0;transition:opacity .2s}
 .frame:hover .arrow,.arrow:focus-visible{opacity:1}
-.arrow.l{left:10px}.arrow.r{right:10px}
+.arrow.l{left:12px}.arrow.r{right:12px}
 .arrow svg{width:16px;height:16px}
-.cap{display:flex;gap:10px;margin-top:12px;font-size:14px;color:var(--ink-2);min-height:44px}
-.cap b{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);flex:none;padding-top:1px}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:4px;scroll-snap-type:x mandatory}
-.thumbs button{flex:none;width:108px;aspect-ratio:16/10;border-radius:8px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:var(--sunk);scroll-snap-align:start;opacity:.72;transition:.15s}
+.cap{display:flex;gap:12px;margin-top:14px;font-size:15px;color:var(--ink-2);min-height:46px}
+.cap b{font-size:14px;color:var(--muted);flex:none;padding-top:1px;font-variant-numeric:tabular-nums;font-weight:600}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:2px;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:112px;aspect-ratio:16/10;border-radius:5px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:var(--sunk);scroll-snap-align:start;opacity:.7}
 .thumbs button img{width:100%;height:100%;object-fit:cover;object-position:top}
-.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs button[aria-current="true"]{border-color:var(--l,var(--accent));opacity:1}
 .thumbs button:hover{opacity:1}
-.demo-box{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
-.demo-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:var(--sunk);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.demo-box{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;background:var(--sunk);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);gap:10px;flex-wrap:wrap;font-weight:600}
 .demo{padding:20px 18px 22px;min-width:0}
-.demo-hint{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.demo-hint{font-size:14px;color:var(--muted);margin:12px 0 0}
+.sin-res{padding:40px 0;color:var(--muted);font-size:16px}
 
 /* portales */
-.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
-.portal{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.portal{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .portal .pimg{aspect-ratio:16/10;overflow:hidden;background:var(--sunk);cursor:zoom-in;border-bottom:1px solid var(--line)}
-.portal .pimg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
-.portal:hover .pimg img{transform:scale(1.02)}
-.portal .pbody{padding:20px 22px 22px;display:grid;gap:8px}
-.portal h3{font-size:22px}
+.portal .pimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.portal .pbody{padding:20px 22px 22px;display:grid;gap:10px;align-content:start}
+.portal h3{font-size:22px;font-variation-settings:"wdth" 112;line-height:1.15}
+.portal .enlace{font-weight:650;font-size:14.5px;text-decoration:none}
+.portal .enlace:hover{text-decoration:underline}
+.portal .kicker{color:var(--muted);font-size:14.5px;font-weight:600}
 .portal p{margin:0;color:var(--ink-2);font-size:15px}
-.portal .more{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.portal .more button{width:72px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:zoom-in;background:var(--sunk)}
+.portal .more{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.portal .more button{width:68px;aspect-ratio:16/10;border-radius:5px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:zoom-in;background:var(--sunk)}
 .portal .more img{width:100%;height:100%;object-fit:cover;object-position:top}
 
-/* experiencia / formación */
-.xp{display:grid;grid-template-columns:220px 1fr;margin-top:28px}
-.xp-row{display:contents}
-.xp-when{padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.xp-when .tag{display:inline-block;margin-top:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.xp-what{padding:20px 0;border-top:1px solid var(--line)}
-.xp-what h3{font-size:21px}
-.xp-what .co{color:var(--accent);font-weight:600;font-size:15px;margin-top:2px}
-.xp-what p{margin:8px 0 0;color:var(--ink-2);font-size:15px;max-width:72ch}
-.xp-sub{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:30px 0 6px;grid-column:1/-1}
-.edu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.edu div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.edu b{display:block;font-family:var(--f-display);font-size:17px;line-height:1.25}
-.edu span{display:block;color:var(--muted);font-size:13.5px;margin-top:6px}
-.edu em{font-style:normal;display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11.5px;color:var(--accent)}
-.stackgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-.stackgrid div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.stackgrid h4{font-size:15px;margin-bottom:10px}
+/* stack */
+.stackgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:2px solid var(--ink)}
+.stackgrid div{padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}
+.stackgrid h4{font-size:16px;margin-bottom:12px;font-variation-settings:"wdth" 112}
 .stackgrid .stack{margin-top:0}
 
-.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;background:var(--ink);color:var(--bg);border-radius:22px;padding:44px}
-.contact h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.08}
-.contact p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:14px 0 0;font-size:16px}
-.cline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));flex-wrap:wrap}
+/* experiencia / formación */
+.xp{display:grid;grid-template-columns:230px 1fr;margin-top:36px}
+.xp-row{display:contents}
+.xp-when{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.xp-when .tag{display:block;margin-top:4px;font-size:13.5px;color:var(--accent);font-weight:600}
+.xp-what{padding:22px 0;border-top:1px solid var(--line)}
+.xp-what h3{font-size:21px;font-variation-settings:"wdth" 112}
+.xp-what .co{color:var(--accent);font-weight:650;font-size:15.5px;margin-top:2px}
+.xp-what p{margin:8px 0 0;color:var(--ink-2);font-size:15.5px;max-width:72ch}
+.xp-sub{font-size:15px;font-weight:700;color:var(--ink);padding:36px 0 8px;grid-column:1/-1;font-variation-settings:"wdth" 112}
+.edu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.edu div{padding:20px 20px 0 0}
+.edu b{display:block;font-size:17px;line-height:1.25;font-variation-settings:"wdth" 108}
+.edu span{display:block;color:var(--muted);font-size:14.5px;margin-top:6px}
+.edu em{font-style:normal;display:inline-block;margin-top:10px;font-size:13.5px;color:var(--accent);font-weight:650}
+
+/* contacto */
+.contact{--corte:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;background:var(--noche);color:#E9ECF4;padding:52px 52px 60px}
+.contact h2{font-size:clamp(32px,4vw,52px);font-weight:850;line-height:1.02;font-variation-settings:"wdth" 120;letter-spacing:-.02em}
+.contact p{color:#A3ACC0;margin:16px 0 0;font-size:17px}
+.cline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #263049;flex-wrap:wrap}
 .cline:last-child{border-bottom:0}
-.cline span{font-family:var(--f-mono);font-size:14.5px;word-break:break-all}
-.cline button,.cline a{border:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));background:none;color:var(--bg);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;text-decoration:none;font-weight:500}
-footer{padding-block:30px 46px;color:var(--muted);font-size:13.5px}
+.cline span{font-size:16.5px;word-break:break-all}
+.cline small{display:block;color:#A3ACC0;font-size:13.5px}
+.cline button,.cline a{border:1px solid #3A4560;background:none;color:#E9ECF4;padding:7px 13px;border-radius:7px;cursor:pointer;font-size:14px;text-decoration:none;font-weight:600}
+.cline button:hover,.cline a:hover{border-color:var(--glow)}
+footer{padding-block:34px 50px;color:var(--muted);font-size:14.5px}
 
 /* lightbox */
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(1500px,96vw);width:96vw;max-height:94vh;overflow:visible}
-dialog.lb::backdrop{background:rgba(5,9,16,.86);backdrop-filter:blur(4px)}
+dialog.lb::backdrop{background:rgba(6,9,16,.88)}
 .lb-in{display:flex;flex-direction:column;gap:12px;align-items:center}
-.lb-in img{max-height:82vh;max-width:100%;width:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
-.lb-cap{color:#E7EDF5;font-size:14.5px;text-align:center;max-width:90ch}
-.lb-cap b{font-family:var(--f-mono);margin-right:8px}
-.lb-btn{position:fixed;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(15,24,38,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-in img{max-height:82vh;max-width:100%;width:auto;border-radius:6px;background:#fff}
+.lb-cap{color:#E9ECF4;font-size:15px;text-align:center;max-width:90ch}
+.lb-cap b{margin-right:10px;color:#A3ACC0}
+.lb-btn{position:fixed;width:48px;height:48px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(15,21,35,.75);color:#fff;display:grid;place-items:center;cursor:pointer}
 .lb-btn svg{width:18px;height:18px}
 .lb-x{top:18px;right:18px}.lb-l{left:18px;top:50%;transform:translateY(-50%)}.lb-r{right:18px;top:50%;transform:translateY(-50%)}
+
+/* Tilo (asistente de Ferand): capas y estados, de web/tilo.css */
+.tilo{--tilo-cuerpo:#0F1523;--tilo-luz:var(--luz);--tilo-aviso:#F59E0B;--tilo-exito:var(--tilo-luz);width:64px;aspect-ratio:1;display:inline-block;line-height:0}
+:root[data-theme="dark"] .tilo{--tilo-cuerpo:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tilo{--tilo-cuerpo:#FFFFFF}}
+.tilo svg{width:100%;height:100%;overflow:visible}
+.tilo .t-base,.tilo .t-ojos{fill:var(--tilo-cuerpo)}
+.tilo .t-pulso{fill:var(--tilo-luz);transform-box:fill-box;transform-origin:100% 100%;transition:fill .4s}
+.tilo .t-cuerpo,.tilo .t-ojo,.tilo .t-ojos{transform-box:fill-box;transform-origin:50% 50%}
+.tilo .t-ojos-exito,.tilo .t-ojos-aviso{display:none}
+.tilo[data-estado="reposo"] .t-cuerpo{animation:tilo-respira 4s ease-in-out infinite}
+.tilo[data-estado="reposo"] .t-ojo{animation:tilo-parpadeo 5s infinite}
+.tilo[data-estado="reposo"] .t-pulso{animation:tilo-late 3s ease-in-out infinite}
+.tilo[data-estado="saludo"] .t-cuerpo{animation:tilo-saluda 1.4s cubic-bezier(.34,1.56,.64,1) 2}
+.tilo[data-estado="saludo"] .t-ojo-der{animation:tilo-guino 1.4s ease-in-out 2}
+.tilo[data-estado="pensando"] .t-ojos-normal{animation:tilo-mira 1.8s ease-in-out infinite}
+.tilo[data-estado="pensando"] .t-pulso{animation:tilo-carga 1.2s steps(2,jump-none) infinite}
+.tilo[data-estado="hablando"] .t-ojo{animation:tilo-habla .36s ease-in-out infinite alternate}
+.tilo[data-estado="hablando"] .t-pulso{animation:tilo-crece .36s ease-in-out infinite alternate}
+.tilo[data-estado="exito"] .t-ojos-normal{display:none}
+.tilo[data-estado="exito"] .t-ojos-exito{display:inline}
+.tilo[data-estado="exito"] .t-cuerpo{animation:tilo-salto .6s cubic-bezier(.34,1.56,.64,1) 1}
+@keyframes tilo-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes tilo-parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tilo-late{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes tilo-saluda{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(4deg)}}
+@keyframes tilo-guino{0%,25%,55%,100%{transform:scaleY(1)}35%,45%{transform:scaleY(.15)}}
+@keyframes tilo-mira{0%,100%{transform:translateX(-7%)}50%{transform:translateX(7%)}}
+@keyframes tilo-carga{0%{opacity:.35}100%{opacity:1}}
+@keyframes tilo-habla{from{transform:scaleY(1)}to{transform:scaleY(.7)}}
+@keyframes tilo-crece{from{transform:scale(1)}to{transform:scale(1.15)}}
+@keyframes tilo-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-8%)}}
+
+/* Tilo flotante: aparece al dejar el inicio y comenta el sistema que estás viendo */
+.flota{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.flota.ver{opacity:1;transform:none;pointer-events:auto}
+.flota-btn{border:0;background:none;padding:0;cursor:pointer;line-height:0}
+.flota-btn .tilo{width:60px}
+.burbuja{--corte:18px;width:min(330px,calc(100vw - 40px));background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;overflow:hidden}
+.burbuja-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 14px;background:var(--noche);color:#E9ECF4;font-size:14px}
+.burbuja-h b{font-variation-settings:"wdth" 112}
+.burbuja-h small{color:#A3ACC0;margin-left:6px}
+.burbuja-h button{border:0;background:#222C44;color:#E9ECF4;width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1}
+.burbuja-b{padding:13px 14px 14px;font-size:15px;line-height:1.5}
+.burbuja-b .acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.burbuja-b .acc button,.burbuja-b .acc a{font-size:13.5px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 10px;cursor:pointer;font-weight:600;color:var(--ink-2);text-decoration:none}
+.burbuja-b .acc button:hover,.burbuja-b .acc a:hover{border-color:var(--accent);color:var(--accent)}
 
 /* piezas de las demos */
 /* piezas de demo */
@@ -345,22 +431,40 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.panel h4{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.acc{background:var(--soft);color:var(--accent)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{border:1px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* comanda */
+.ped{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 9px;margin-bottom:6px;font-size:12.5px;cursor:pointer;display:grid;gap:3px}
+.ped:hover{border-color:var(--muted)}
+.ped b{font-family:var(--f-mono);font-size:12.5px}
+/* omnicanal */
+.ases{display:grid;gap:8px}
+.ase{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.ase .cupo{display:flex;gap:3px}
+.ase .cupo i{width:14px;height:8px;border-radius:2px;background:var(--sunk)}
+.ase .cupo i.on{background:var(--luz)}
+.chatq{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+/* órbita */
+.foco{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 118;line-height:1}
 
-.reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:.001;transform:translateY(14px)}}
-@media (max-width:1020px){
-  .hero{grid-template-columns:1fr;gap:34px;padding-top:44px}
-  .proj{grid-template-columns:1fr;gap:28px}
-  .contact{grid-template-columns:1fr;padding:30px}
+@media (max-width:1060px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:48px}
+  .proj{grid-template-columns:1fr;gap:30px}
+  .contact{grid-template-columns:1fr;padding:36px 30px 48px}
   .edu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .indice{grid-template-columns:repeat(2,minmax(0,1fr))}
   .files{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .nav nav a.hide-s{display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stats div:nth-child(2){border-right:0}
-  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .portals,.stackgrid{grid-template-columns:1fr}
+  .cifras{grid-template-columns:repeat(2,1fr)}
+  .cifras div{padding-bottom:16px}
+  .portals,.stackgrid,.indice{grid-template-columns:1fr}
   .xp{grid-template-columns:1fr}
   .xp-when{padding-bottom:0}
   .xp-what{border-top:0;padding-top:4px}
@@ -368,21 +472,23 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .doc{grid-template-columns:1fr}
   .arrow{opacity:1}
   .lb-l,.lb-r{top:auto;bottom:18px;transform:none}
+  .guia{min-height:0}
+  .contact{padding:30px 22px 44px}
 }
-@media (max-width:480px){.edu{grid-template-columns:1fr}}
+@media (max-width:480px){.edu{grid-template-columns:1fr}.nav nav{gap:14px}.brand .bt{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio"><span class="mark">IF</span>Iván Fernández</a>
+    <a class="brand" href="#inicio"><span class="mark cut">IF</span><span class="bt">Iván Fernández</span></a>
     <nav aria-label="Secciones">
-      <a href="#proyectos">Proyectos</a>
-      <a class="hide-s" href="#experiencia">Experiencia</a>
-      <a class="hide-s" href="#stack">Stack</a>
+      <a href="#sistemas">Sistemas</a>
+      <a class="hide-s" href="#portales">Portales</a>
+      <a class="hide-s" href="#trayectoria">Trayectoria</a>
       <a href="#contacto">Contacto</a>
-      <button class="icon-btn" id="theme" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn" id="theme" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -390,50 +496,56 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <main id="inicio">
 <div class="wrap">
   <div class="hero">
-    <div class="reveal">
-      <div class="eyebrow">Desarrollador Full Stack · Barranquilla, Colombia</div>
-      <h1>Iván Andrés<span>Fernández Andrade</span></h1>
-      <p class="lede">Diseño, construyo y pongo en producción <b>sistemas que la gente usa todos los días</b>: la nube documental de una empresa de logística, el tránsito aduanero internacional, el control de ingreso de un contact center, la atención de peticiones ciudadanas y el portal de un organismo de tránsito. Trabajo en <b>PHP y Laravel</b>, de la base de datos al servidor.</p>
+    <div>
+      <h1><span>Iván</span><span>Fernández</span></h1>
+      <p class="rol">Desarrollador full stack. Hago sistemas que la gente usa todos los días.</p>
+      <p class="lede">Diseño, construyo y pongo en producción plataformas en <b>PHP y Laravel</b> para atención ciudadana, contact center, logística y comercio: de la base de datos al servidor, y después las mantengo funcionando. Barranquilla, Colombia.</p>
       <div class="cta">
-        <a class="btn-l pri" href="#proyectos">Ver proyectos</a>
-        <a class="btn-l" href="https://github.com/ferandsolutions1406" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-        <a class="btn-l" href="#contacto">Contacto</a>
-      </div>
-      <div class="stats">
-        <div><b>1.568</b><span>commits propios en 2026</span></div>
-        <div><b>14</b><span>sistemas desarrollados</span></div>
-        <div><b>17</b><span>repositorios activos</span></div>
-        <div><b>6</b><span>empresas en el sector TI</span></div>
+        <a class="btn-l pri" href="#sistemas">Ver los sistemas</a>
+        <a class="btn-l" href="https://github.com/ferandsolutions1406" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn-l" href="#contacto">Escribirme</a>
       </div>
     </div>
-    <aside class="git reveal" aria-label="Actividad en Git">
-      <div class="git-head"><h3>Actividad en Git, 2026</h3><span class="eyebrow" id="git-range"></span></div>
-      <p>Cada cuadro es un día. Son mis commits reales en los repositorios de estos proyectos.</p>
-      <div class="heat-wrap"><div class="heat-g" id="heat"></div></div>
-      <div class="heat-foot"><span id="heat-tip">Pasa el cursor por un día</span><span class="legend">menos <i style="background:var(--sunk)"></i><i style="background:color-mix(in srgb,var(--accent) 28%,var(--sunk))"></i><i style="background:color-mix(in srgb,var(--accent) 52%,var(--sunk))"></i><i style="background:color-mix(in srgb,var(--accent) 78%,var(--sunk))"></i><i style="background:var(--accent)"></i> más</span></div>
-      <div class="repos" id="repos"></div>
+    <aside class="guia cut cut-luz" aria-label="Tilo, asistente virtual">
+      <div class="guia-top"><div class="tilo" id="tilo-hero" data-estado="saludo" role="img" aria-label="Tilo"></div><div><b>Tilo</b><small>Asistente virtual de Ferand Solutions</small></div></div>
+      <p class="dicho" id="dicho" aria-live="polite"></p>
+      <div class="opciones" id="opciones"></div>
     </aside>
   </div>
-  <div class="jump" id="jump" aria-label="Ir a un proyecto"></div>
+
+  <div class="cifras">
+    <div><b id="k-commits">0</b><span>commits propios en 2026</span></div>
+    <div><b id="k-sis">0</b><span>sistemas desarrollados</span></div>
+    <div><b>27</b><span>repositorios en GitHub</span></div>
+    <div><b>6</b><span>empresas en el sector TI</span></div>
+  </div>
+  <div class="git">
+    <div class="git-head"><h3>Mi actividad en git este año</h3><span class="label" id="git-range"></span></div>
+    <p>Cada cuadro es un día con commits míos en los repositorios de estos sistemas.</p>
+    <div class="heat-wrap"><div class="heat-g" id="heat"></div></div>
+    <div class="heat-foot"><span id="heat-tip">Pasa el cursor por un día</span><span class="legend">menos <i style="background:var(--sunk)"></i><i style="background:color-mix(in srgb,var(--violeta) 28%,var(--sunk))"></i><i style="background:color-mix(in srgb,var(--violeta) 52%,var(--sunk))"></i><i style="background:color-mix(in srgb,var(--violeta) 78%,var(--sunk))"></i><i style="background:var(--violeta)"></i> más</span></div>
+    <div class="repos" id="repos"></div>
+  </div>
 </div>
 
-<section id="proyectos">
+<section id="sistemas">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Proyectos</div>
-      <h2>Lo que he construido</h2>
-      <p>Cada sistema se levantó aparte, con su propia base de datos llena de datos de prueba, para mostrar cómo es realmente por dentro sin exponer información de ciudadanos, clientes ni código. Toca una captura para verla en grande o abre la demo interactiva.</p>
+      <h2>Sistemas</h2>
+      <p>Cada sistema se levantó aparte con su propia base de datos de prueba, para mostrar cómo es por dentro sin exponer información de ciudadanos, clientes ni código. Toca una captura para verla en grande o abre la demo para usarla.</p>
     </div>
+    <div class="filtro" id="filtro" role="group" aria-label="Filtrar por sector"></div>
+    <ul class="indice" id="indice"></ul>
     <div id="projects"></div>
+    <p class="sin-res" id="sin-res" hidden>No hay sistemas en ese sector.</p>
   </div>
 </section>
 
 <section id="portales">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Portales web</div>
-      <h2>Sitios institucionales y corporativos</h2>
-      <p>Portales administrables construidos en Laravel, con panel propio en lugar de WordPress.</p>
+      <h2>Portales web</h2>
+      <p>Sitios institucionales y corporativos con panel de administración propio en lugar de WordPress.</p>
     </div>
     <div class="portals" id="portals"></div>
   </div>
@@ -442,34 +554,32 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <section id="stack">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Stack</div>
       <h2>Con qué trabajo</h2>
       <p>Las herramientas que uso a diario para llevar un sistema desde el requerimiento hasta el servidor.</p>
     </div>
     <div class="stackgrid">
       <div><h4>Backend</h4><div class="stack"><span class="chip">PHP 8.4</span><span class="chip">Laravel 10–13</span><span class="chip">API REST</span><span class="chip">Sanctum</span><span class="chip">Reverb</span><span class="chip">Colas</span><span class="chip">C# / ASP.NET</span><span class="chip">Python</span></div></div>
-      <div><h4>Frontend</h4><div class="stack"><span class="chip">Blade</span><span class="chip">Alpine.js</span><span class="chip">Tailwind v4</span><span class="chip">Bootstrap 5</span><span class="chip">Turbo</span><span class="chip">Livewire</span><span class="chip">Vite</span><span class="chip">Chart.js</span></div></div>
-      <div><h4>Datos</h4><div class="stack"><span class="chip">MySQL</span><span class="chip">MariaDB</span><span class="chip">Oracle (OCI8)</span><span class="chip">SQL Server</span><span class="chip">Excel masivo</span><span class="chip">PDF</span></div></div>
-      <div><h4>Escritorio y móvil</h4><div class="stack"><span class="chip">Flutter</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Android</span><span class="chip">Firebase FCM</span></div></div>
-      <div><h4>Infraestructura</h4><div class="stack"><span class="chip">Docker</span><span class="chip">Traefik</span><span class="chip">Nginx</span><span class="chip">Linux / VPS</span><span class="chip">Git</span><span class="chip">Respaldos</span></div></div>
-      <div><h4>Método</h4><div class="stack"><span class="chip">Requerimientos</span><span class="chip">UML</span><span class="chip">Modelo E/R</span><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">Uso de herramientas de IA</span></div></div>
+      <div><h4>Frontend</h4><div class="stack"><span class="chip">Blade</span><span class="chip">Alpine.js</span><span class="chip">Tailwind v4</span><span class="chip">Bootstrap 5</span><span class="chip">Turbo</span><span class="chip">Livewire</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Chart.js</span><span class="chip">PWA</span></div></div>
+      <div><h4>Datos</h4><div class="stack"><span class="chip">MySQL</span><span class="chip">MariaDB</span><span class="chip">Oracle (OCI8)</span><span class="chip">SQL Server</span><span class="chip">Excel masivo</span><span class="chip">PDF</span><span class="chip">Power BI</span></div></div>
+      <div><h4>Escritorio y móvil</h4><div class="stack"><span class="chip">Flutter</span><span class="chip">Tauri</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Android</span><span class="chip">Firebase FCM</span></div></div>
+      <div><h4>Infraestructura</h4><div class="stack"><span class="chip">Docker</span><span class="chip">Traefik</span><span class="chip">Nginx</span><span class="chip">Linux / VPS</span><span class="chip">Correo corporativo</span><span class="chip">Git</span><span class="chip">Respaldos</span></div></div>
+      <div><h4>Método</h4><div class="stack"><span class="chip">Requerimientos</span><span class="chip">UML</span><span class="chip">Modelo E/R</span><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">Auditorías de seguridad</span><span class="chip">Herramientas de IA</span></div></div>
     </div>
   </div>
 </section>
 
-<section id="experiencia">
+<section id="trayectoria">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">Trayectoria</div>
-      <h2>Experiencia</h2>
+      <h2>Trayectoria</h2>
       <p>Del soporte y la infraestructura al desarrollo de software. Esa base es la que me permite llevar un sistema hasta el servidor y mantenerlo funcionando.</p>
     </div>
     <div class="xp">
       <div class="xp-sub">Desarrollo de software</div>
-      <div class="xp-row"><div class="xp-when">2025 – Actualidad<br><span class="tag">Independiente</span></div><div class="xp-what"><h3>Desarrollador Full Stack</h3><div class="co">Proyectos de software a la medida</div><p>Análisis, diseño, desarrollo y despliegue de plataformas para entidades de tránsito, atención ciudadana, contact center, comercio y eventos. Laravel, Flutter, APIs sobre Oracle y Docker en servidores Linux.</p></div></div>
-      <div class="xp-row"><div class="xp-when">2026 – Actualidad<br><span class="tag">Freelance</span></div><div class="xp-what"><h3>Desarrollador Full Stack</h3><div class="co">SLC · Soluciones y Logísticas Confiables</div><p>Sistema de tránsito aduanero internacional (CPIC, MCI, DTAI), nube documental con app de escritorio, control de ingreso y horario de agentes, y sitio web corporativo. Despliegues y respaldos en producción.</p></div></div>
-      <div class="xp-row"><div class="xp-when">2 años · Remoto</div><div class="xp-what"><h3>Desarrollador Web</h3><div class="co">GETS · Grupo Empresarial Tecnológico Simbiótica</div><p>Desarrollo WordPress, servidores VPS, hosting y dominios, migración de sitios, SEO, Google Analytics, copias de seguridad y apps móviles con AppHive.</p></div></div>
-      <div class="xp-row"><div class="xp-when">3 años · Remoto</div><div class="xp-what"><h3>Desarrollador Web</h3><div class="co">Neuro Sabanas SAS</div><p>Desarrollo y diseño web en WordPress, posicionamiento SEO, seguridad de datos y soporte a requerimientos.</p></div></div>
+      <div class="xp-row"><div class="xp-when">2025 – hoy<span class="tag">Independiente</span></div><div class="xp-what"><h3>Desarrollador Full Stack</h3><div class="co">Ferand Solutions · software a la medida</div><p>Análisis, diseño, desarrollo y despliegue de plataformas para entidades de tránsito, atención ciudadana, contact center, comercio, restaurantes y eventos. Laravel, Flutter, APIs sobre Oracle y Docker en servidores Linux.</p></div></div>
+      <div class="xp-row"><div class="xp-when">2026 – hoy<span class="tag">Freelance</span></div><div class="xp-what"><h3>Desarrollador Full Stack</h3><div class="co">SLC · Soluciones y Logísticas Confiables</div><p>Sistema de tránsito aduanero internacional (CPIC, MCI, DTAI), nube documental con app de escritorio, control de ingreso y horario de agentes, y sitio web corporativo. Despliegues y respaldos en producción.</p></div></div>
+      <div class="xp-row"><div class="xp-when">2 años<span class="tag">Remoto</span></div><div class="xp-what"><h3>Desarrollador Web</h3><div class="co">GETS · Grupo Empresarial Tecnológico Simbiótica</div><p>Desarrollo WordPress, servidores VPS, hosting y dominios, migración de sitios, SEO, Google Analytics, copias de seguridad y apps móviles con AppHive.</p></div></div>
+      <div class="xp-row"><div class="xp-when">3 años<span class="tag">Remoto</span></div><div class="xp-what"><h3>Desarrollador Web</h3><div class="co">Neuro Sabanas SAS</div><p>Desarrollo y diseño web en WordPress, posicionamiento SEO, seguridad de datos y soporte a requerimientos.</p></div></div>
       <div class="xp-row"><div class="xp-when">1 año</div><div class="xp-what"><h3>Desarrollador de Software</h3><div class="co">Zeus Tecnología S.A.</div><p>Desarrollo en ASP.NET y C#, pruebas de aplicaciones web y de escritorio, bases de datos SQL Server y mantenimiento de servidores.</p></div></div>
       <div class="xp-sub">Infraestructura y soporte TI</div>
       <div class="xp-row"><div class="xp-when">2 años y medio</div><div class="xp-what"><h3>Coordinador de Sistemas</h3><div class="co">Namaste Beach Club</div><p>Infraestructura de redes, desarrollo de aplicativos internos, administración del sitio web, inventario tecnológico y mantenimiento de equipos.</p></div></div>
@@ -478,32 +588,39 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     </div>
     <div class="edu">
       <div><b>Ingeniería de Sistemas</b><span>Universidad Nacional Abierta y a Distancia (UNAD)</span><em>En curso</em></div>
-      <div><b>Tecnólogo en Análisis y Desarrollo de Sistemas de Información</b><span>SENA · Centro para la Industria Petroquímica</span><em>Certificado</em></div>
+      <div><b>Tecnólogo en Análisis y Desarrollo de Sistemas de Información</b><span>SENA, Centro para la Industria Petroquímica</span><em>Certificado</em></div>
       <div><b>Técnico en Sistemas</b><span>SENA</span><em>Certificado</em></div>
-      <div><b>Diplomado en IA aplicada a Centros de Relacionamiento con Clientes</b><span>Teleacción · 24 horas</span><em>Abril 2026</em></div>
+      <div><b>Diplomado en IA aplicada a Centros de Relacionamiento con Clientes</b><span>Teleacción, 24 horas</span><em>Abril de 2026</em></div>
     </div>
   </div>
 </section>
 
 <section id="contacto">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact cut cut-luz">
       <div>
-        <div class="eyebrow" style="color:var(--glow)">Contacto</div>
-        <h2 style="margin-top:10px">¿Tienes un proceso que hoy vive en Excel o en papel?</h2>
+        <h2>¿Tienes un proceso que hoy vive en Excel o en papel?</h2>
         <p>Disponible para proyectos y para vincularme como desarrollador full stack.</p>
       </div>
       <div>
-        <div class="cline"><span id="c-mail">ivan.fernandez.14@hotmail.com</span><button data-copy="c-mail">Copiar</button></div>
-        <div class="cline"><span id="c-tel">+57 324 746 0793</span><button data-copy="c-tel">Copiar</button></div>
+        <div class="cline"><span id="c-mail">ivan.fernandez.14@hotmail.com<small>Correo personal</small></span><button data-copy="ivan.fernandez.14@hotmail.com">Copiar</button></div>
+        <div class="cline"><span>soporte@ferandsolutions.com<small>Soporte de Ferand Solutions</small></span><button data-copy="soporte@ferandsolutions.com">Copiar</button></div>
+        <div class="cline"><span>ferandsolutions.com</span><a href="https://ferandsolutions.com/" target="_blank" rel="noopener">Abrir</a></div>
         <div class="cline"><span>github.com/ferandsolutions1406</span><a href="https://github.com/ferandsolutions1406" target="_blank" rel="noopener">Abrir</a></div>
-        <div class="cline"><span>Barranquilla, Colombia</span></div>
       </div>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">Iván Andrés Fernández Andrade · Las capturas y demos usan datos de prueba; ninguna se conecta a un sistema real.</div></footer>
+<footer><div class="wrap">Iván Andrés Fernández Andrade, Barranquilla. Las capturas y las demos usan datos de prueba; ninguna se conecta a un sistema real.</div></footer>
+
+<div class="flota" id="flota" aria-live="polite">
+  <div class="burbuja" id="burbuja" hidden>
+    <div class="burbuja-h"><span><b>Tilo</b><small id="b-sis"></small></span><button id="b-x" aria-label="Cerrar">×</button></div>
+    <div class="burbuja-b"><div id="b-txt"></div><div class="acc"><button id="b-otro">Otro dato</button><button id="b-demo">Abrir la demo</button><button id="b-sil">Silenciar</button></div></div>
+  </div>
+  <button class="flota-btn" id="flota-btn" aria-label="Hablar con Tilo"><span class="tilo" id="tilo-flota" data-estado="reposo"></span></button>
+</div>
 
 <dialog class="lb" id="lb" aria-label="Captura ampliada">
   <div class="lb-in"><img id="lb-img" alt=""><div class="lb-cap" id="lb-cap"></div></div>
@@ -518,11 +635,17 @@ const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySe
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$ "+Math.round(n).toLocaleString("es-CO");
 const pad=(n,l=2)=>String(n).padStart(l,"0");
-let tt; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
+const quieto=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tt; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600);tiloEstado("exito",1300)}
 let cleanups=[]; const every=(fn,ms)=>{const id=setInterval(fn,ms);cleanups.push(()=>clearInterval(id));return id};
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);cleanups.push(()=>clearTimeout(id));return id};
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
-const SVG={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',zoom:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'};
+const SVG={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',zoom:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'};
+
+/* ---------- Tilo ---------- */
+const TILO_SVG=`<svg viewBox="0 0 512 512" aria-hidden="true"><g class="t-cuerpo"><path class="t-base" fill-rule="evenodd" d="M136 56H376Q456 56 456 136V296L296 456H136Q56 456 56 376V136Q56 56 136 56ZM164 168Q124 168 124 208V276Q124 316 164 316H348Q388 316 388 276V208Q388 168 348 168Z"/><g class="t-ojos t-ojos-normal"><rect class="t-ojo t-ojo-izq" x="180" y="204" width="52" height="76" rx="14"/><rect class="t-ojo t-ojo-der" x="280" y="204" width="52" height="76" rx="14"/></g><g class="t-ojos t-ojos-exito"><path d="M174 254L206 222L238 254L224 268L206 250L188 268Z"/><path d="M274 254L306 222L338 254L324 268L306 250L288 268Z"/></g><g class="t-ojos t-ojos-aviso"><rect x="178" y="232" width="56" height="20" rx="10"/><rect x="278" y="232" width="56" height="20" rx="10"/></g><path class="t-pulso" d="M456 352V456H352Z"/></g></svg>`;
+$$(".tilo").forEach(t=>t.innerHTML=TILO_SVG);
+let tEst;function tiloEstado(e,ms){const t=$("#tilo-flota");if(!t)return;t.dataset.estado=e;clearTimeout(tEst);if(ms)tEst=setTimeout(()=>t.dataset.estado="reposo",ms)}
 
 /* ---------- demos interactivas (datos ficticios) ---------- */
 const P=[
@@ -556,7 +679,7 @@ const P=[
   draw();
  }},
 /* ---------------- TURNOS ---------------- */
-{id:"turnos",name:"Mov_IT Turno",tag:"Turnos presenciales, citas y pantallas de llamado",sector:["pub"],client:"Puntos de atención al ciudadano",status:["ok","En producción"],
+{id:"turnos",name:"Nexus Agenda y Turnos",tag:"Turnos presenciales, citas y pantallas de llamado",sector:["pub"],client:"Puntos de atención al ciudadano",status:["ok","En producción"],
  desc:"Kiosko de autogestión donde el ciudadano saca su turno, panel por ventanilla para llamar y atender, y pantalla pública que anuncia el llamado con sonido. Incluye agendamiento de citas con cupos y festivos.",
  feats:["Turnos preferenciales que pasan primero en la cola","Pantalla con video, banners y llamado animado","Citas en línea con cancelación por código","Perfiles con permisos por módulo y reportes"],
  stack:["Laravel 13","Alpine.js","Tailwind v4","Turbo","SortableJS","QR"],hint:"Saca turnos y llámalos",
@@ -662,7 +785,7 @@ const P=[
    if(e.target.id==="k-more"){over=true;draw()}if(e.target.id==="k-end"){closed=true;draw()}});draw();
  }},
 /* ---------------- METRICAS ---------------- */
-{id:"metricas",name:"Nexus Intelligence",tag:"KPIs comerciales, experiencia del cliente y operación",sector:["cc"],client:"Contact center y BPO",status:["ok","En producción"],
+{id:"metricas",name:"Nexus Métricas",tag:"KPIs comerciales, experiencia del cliente y operación",sector:["cc"],client:"Contact center y BPO",status:["ok","En producción"],
  desc:"Plataforma de inteligencia de negocio que centraliza los indicadores de Comercial, Experiencia del Cliente, Operaciones e Infraestructura, con pipeline comercial en tablero Kanban, métricas de la central telefónica y salida a Power BI.",
  feats:["Pipeline comercial con arrastrar y soltar","NPS, CSAT y CES con semáforo por umbral","Métricas de agentes y líneas de la central","Auditoría de actividad por usuario"],
  stack:["Laravel","Livewire","ApexCharts","Spatie Permission","Laravel Excel","Power BI"],hint:"Arrastra tarjetas y mueve el NPS",
@@ -731,26 +854,26 @@ const P=[
  }},
 /* ---------------- EVENTIA ---------------- */
 {id:"eventia",name:"Nexus Eventia",tag:"Invitaciones digitales con confirmación de asistencia",sector:["fin"],client:"Organizadores de eventos",status:["ok","En producción"],
- desc:"El organizador crea el evento, elige uno de 13 diseños, registra a sus invitados con sus cupos y comparte por WhatsApp un enlace personal. Cada invitado confirma, pide cupos adicionales o descarga su invitación con QR, y todo queda en el panel con estadísticas.",
- feats:["13 diseños temáticos con vista previa en dispositivos","Cuenta regresiva, mapa y evento para el calendario","Importación de invitados desde Excel","Validación de cupos adicionales y QR"],
+ desc:"El organizador crea el evento, elige uno de 20 diseños, registra a sus invitados con sus cupos y comparte por WhatsApp un enlace personal. Cada invitado confirma, pide cupos adicionales o descarga su invitación con QR, y todo queda en el panel con estadísticas.",
+ feats:["20 diseños temáticos con vista previa en dispositivos","Cuenta regresiva, mapa y evento para el calendario","Importación de invitados desde Excel","Validación de cupos adicionales y QR"],
  stack:["Laravel","Tailwind v4","QR","DomPDF","PhpSpreadsheet"],hint:"Cambia el diseño y confirma",
  render(el){
   const T={boda:["Boda elegante","Camila & Sebastián","Celebremos nuestro matrimonio"],infantil:["Cumpleaños infantil","Los 6 de Mateo","¡Fiesta de dinosaurios!"],grado:["Graduación","Promoción 2026","Ceremonia de grado"],mini:["Minimalista","Lanzamiento","Presentación de producto"]};
-  let t="boda",stats={c:84,n:12,p:31},ans=null;const target=new Date("2026-12-12T19:00:00-05:00");
+  let t="boda",stats={c:84,n:12,p:31},ans=null;const target=new Date(Date.now()+45*864e5);target.setHours(19,0,0,0);const fecha=target.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
   el.innerHTML=`<div class="grid2"><div><div class="filters" id="e-t" style="margin-bottom:12px"></div><div class="invite" id="e-c"></div></div>
    <div class="panel sunk"><h4>Panel del organizador</h4><div class="kpis"><div class="kpi"><span>Confirmados</span><b id="e-1"></b></div><div class="kpi"><span>No asistirán</span><b id="e-2"></b></div><div class="kpi"><span>Pendientes</span><b id="e-3"></b></div></div>
    <div class="sla" style="height:10px"><i id="e-bar" style="background:var(--ok)"></i></div><p class="note">127 invitados · 162 cupos asignados · Enlace compartido por WhatsApp</p></div></div>`;
   const cd=()=>{const ms=Math.max(0,target-new Date()),d=ms/864e5|0,h=ms/36e5%24|0,m=ms/6e4%60|0,s=ms/1e3%60|0;const c=$("#e-cd",el);if(c)c.innerHTML=[[d,"días"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l])=>`<div><b>${pad(v)}</b><small>${l}</small></div>`).join("")};
   const draw=()=>{$("#e-t",el).innerHTML=Object.entries(T).map(([k,v])=>`<button aria-pressed="${k===t}" data-t="${k}">${v[0]}</button>`).join("");
    const v=T[t],c=$("#e-c",el);c.className="invite tpl-"+t;
-   c.innerHTML=`<small style="letter-spacing:.14em;text-transform:uppercase;opacity:.75">${v[2]}</small><h4>${v[1]}</h4><div>Sábado 12 de diciembre · 7:00 p. m.</div><div class="cd" id="e-cd"></div>
+   c.innerHTML=`<small style="letter-spacing:.14em;text-transform:uppercase;opacity:.75">${v[2]}</small><h4>${v[1]}</h4><div style="text-transform:capitalize">${fecha}, 7:00 p. m.</div><div class="cd" id="e-cd"></div>
     <div style="font-size:13px;opacity:.85">Querida familia Rodríguez · 4 cupos asignados</div>${ans?`<b>${ans}</b>`:`<div class="row" style="justify-content:center"><button class="ibtn" data-r="si">Confirmo asistencia</button><button class="ibtn" data-r="no" style="opacity:.75">No podré asistir</button></div>`}`;
    cd();$("#e-1",el).textContent=stats.c;$("#e-2",el).textContent=stats.n;$("#e-3",el).textContent=stats.p;$("#e-bar",el).style.width=(stats.c/127*100)+"%"};
   el.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){t=b.dataset.t;draw()}const r=e.target.closest("[data-r]");if(r&&!ans){stats.p--;r.dataset.r==="si"?(stats.c++,ans="¡Gracias! Te esperamos. Tu QR de ingreso está listo."):(stats.n++,ans="Gracias por avisar. Lamentamos que no puedas acompañarnos.");draw()}});
   every(cd,1000);draw();
  }},
 /* ---------------- ARCHIVO ---------------- */
-{id:"archivo",name:"Mov_IT Patios y Grúas",tag:"Expediente digital con huella SHA-256 y auditoría encadenada",sector:["pub"],client:"Organismo de tránsito",status:["acc","En desarrollo"],
+{id:"archivo",name:"Nexus Archivo Digital",tag:"Expediente digital con huella SHA-256 y auditoría encadenada",sector:["pub"],client:"Organismo de tránsito",status:["acc","En desarrollo"],
  desc:"Expediente digital de tránsito: los documentos se cargan e indexan por placa e identificación, se guardan inmutables con su huella SHA-256 y cada acción queda en una bitácora encadenada, donde cada registro incluye la huella del anterior. Si alguien altera un registro, la cadena lo delata.",
  feats:["Indexación por placa e identificación","Almacenamiento inmutable compatible con S3","Visor seguro con marca de agua","Auditoría encadenada verificable"],
  stack:["Laravel 13","SHA-256","Flysystem S3","Spatie Permission","QR","PhpSpreadsheet"],hint:"Carga un archivo real de tu equipo",
@@ -791,76 +914,165 @@ const P=[
   el.addEventListener("click",e=>{if(e.target.id==="g-pay"){const tot=res.filter(r=>sel.has(r.c)).reduce((a,r)=>a+r.v,0);sel.forEach(c=>paid.add(c));const n=sel.size;sel.clear();draw();
    $("#g-rec",el).innerHTML=`<div class="panel sunk" style="margin-top:12px"><h4>Recibo</h4><div class="mono">REF ${Date.now().toString().slice(-10)} · ${n} comparendo(s) · ${money(tot)}</div><div class="note" style="margin:4px 0 0">Aprobado. El estado de cuenta se actualiza al confirmar el pago.</div></div>`}});
   $("#g-f",el).requestSubmit();
- }}
+ }},
+/* ---------------- COMANDA ---------------- */
+{id:"comanda",hint:"Crea un pedido y muévelo",
+ render(el){
+  const EST=[["rec","Recibido"],["prep","En preparación"],["camino","En camino"],["ent","Entregado"]];
+  const PLATOS=[["Bandeja paisa",32000],["Mojarra frita con patacón",38000],["Arroz de camarón",42000],["Sancocho de gallina",28000],["Hamburguesa de la casa",26000],["Limonada de coco",9000],["Jugo de corozo",7000]];
+  const NOM=["Laura M.","Andrés P.","Mesa 4","Mesa 7","Daniela R.","Jorge V.","Mesa 2","Paola C."];
+  const r=rng(7);let n=141;
+  const nuevo=(est,pago)=>{n++;const items=[PLATOS[r()*5|0],PLATOS[5+(r()*2|0)]];const ent=r()<.55?"Domicilio":"Mesa";
+   return{c:"RSG-"+pad(n,4),q:NOM[r()*NOM.length|0],items,tot:items.reduce((s,i)=>s+i[1],0)+(ent==="Domicilio"?5000:0),ent,pago:pago||(r()<.5?"Bre-B":"Efectivo"),val:est!=="rec",est}};
+  let peds=[nuevo("prep"),nuevo("camino"),nuevo("ent"),nuevo("ent"),nuevo("rec","Bre-B")];
+  el.innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos hoy</span><b id="c-k1"></b></div><div class="kpi"><span>Ventas</span><b id="c-k2"></b></div><div class="kpi"><span>Por validar pago</span><b id="c-k3"></b></div></div>
+   <div class="row" style="margin:14px 0"><button class="btn pri" id="c-new">Pedido de prueba</button><span class="note" style="margin:0">Toca un pedido para pasarlo al siguiente estado.</span></div>
+   <div class="kanban" id="c-k"></div>`;
+  const draw=()=>{$("#c-k",el).innerHTML=EST.map(([k,t])=>{const l=peds.filter(p=>p.est===k);return`<div class="col"><h5>${t} <span class="pill">${l.length}</span></h5>${l.map(p=>`<div class="ped" data-c="${p.c}"><b>${p.c}</b><span>${esc(p.q)} · ${p.ent}</span><span>${money(p.tot)}</span>${p.est==="rec"&&!p.val?`<span class="pill warn">${p.pago==="Bre-B"?"Validar pago Bre-B":"Cobro en efectivo"}</span>`:`<span class="pill ${p.pago==="Bre-B"?"ok":""}">${p.pago==="Bre-B"?"Pagado":"Por cobrar"}</span>`}</div>`).join("")||'<div class="empty">Sin pedidos</div>'}</div>`}).join("");
+   $("#c-k1",el).textContent=peds.length;$("#c-k2",el).textContent=money(peds.reduce((s,p)=>s+p.tot,0));$("#c-k3",el).textContent=peds.filter(p=>!p.val).length};
+  $("#c-new",el).onclick=()=>{const p=nuevo("rec");peds.push(p);draw();toast(`Nuevo pedido ${p.c} de ${p.q}`)};
+  $("#c-k",el).addEventListener("click",e=>{const d=e.target.closest("[data-c]");if(!d)return;const p=peds.find(x=>x.c===d.dataset.c);
+   if(p.est==="rec"&&!p.val){p.val=true;if(p.pago==="Efectivo")p.val=true;draw();toast(p.pago==="Bre-B"?`Pago de ${p.c} validado`:`${p.c} confirmado, se cobra al entregar`);return}
+   const i=EST.findIndex(x=>x[0]===p.est);if(i<EST.length-1){p.est=EST[i+1][0];if(p.est==="ent")p.pago==="Efectivo"&&(p.pago="Bre-B");draw();if(p.est==="ent")toast(`${p.c} entregado`)}});
+  draw();
+ }},
+/* ---------------- OMNICANAL ---------------- */
+{id:"omni",hint:"Recibe chats y ciérralos",
+ render(el){
+  const AS=[["Valentina Ortiz","Trámites",3],["Carlos Mejía","Trámites",2],["Natalia Ruiz","Multas",3],["Felipe Arango","Multas",2]];
+  const CAN=["WhatsApp","Telegram","Chat web"],TEMA=[["Trámites","Renovación de licencia"],["Multas","Acuerdo de pago"],["Trámites","Traspaso de vehículo"],["Multas","Consulta de comparendo"],["Trámites","Cita para matrícula"]];
+  const r=rng(11);let ases=AS.map(([n,a,c])=>({n,a,c,chats:[]})),cola=[],k=300,hechos=0;
+  const llega=()=>{k++;const [a,t]=TEMA[r()*TEMA.length|0];return{id:"#"+k,can:CAN[r()*3|0],a,t,p:"P"+(1+(r()*4|0))}};
+  const asigna=c=>{const libres=ases.filter(x=>x.a===c.a&&x.chats.length<x.c).sort((x,y)=>x.chats.length-y.chats.length);if(!libres.length)return null;libres[0].chats.push(c);return libres[0]};
+  for(let i=0;i<5;i++)asigna(llega());
+  el.innerHTML=`<div class="row" style="margin-bottom:14px"><button class="btn pri" id="o-new">Llega un chat</button><span class="note" style="margin:0">Se asigna por área al asesor con cupo libre. Toca un chat para cerrarlo.</span></div>
+   <div class="grid2"><div class="ases" id="o-as"></div><div class="panel sunk"><h4>En cola</h4><div class="chatq" id="o-q"></div><p class="note" id="o-esp"></p><div class="kpis" style="margin-top:12px"><div class="kpi"><span>Atendiendo</span><b id="o-k1"></b></div><div class="kpi"><span>Cerrados</span><b id="o-k2"></b></div></div></div></div>`;
+  const draw=()=>{$("#o-as",el).innerHTML=ases.map((x,i)=>`<div class="ase"><div><b>${x.n}</b> <span class="pill">${x.a}</span></div><div class="cupo">${Array.from({length:x.c},(_,j)=>`<i class="${j<x.chats.length?"on":""}"></i>`).join("")}</div>
+    <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px">${x.chats.map(c=>`<button class="btn" style="padding:3px 8px;font-size:12.5px" data-x="${i}" data-id="${c.id}">${c.id} ${c.can} · ${c.t}</button>`).join("")||'<span class="note" style="margin:0">Disponible</span>'}</div></div>`).join("");
+   $("#o-q",el).innerHTML=cola.map(c=>`<span class="pill ${c.p==="P1"?"bad":"warn"}">${c.id} ${c.a} · ${c.p}</span>`).join("")||'<span class="note" style="margin:0">Nadie esperando</span>';
+   $("#o-esp",el).textContent=cola.length?`Espera estimada: ${cola.length*4} min`:"";
+   $("#o-k1",el).textContent=ases.reduce((s,x)=>s+x.chats.length,0);$("#o-k2",el).textContent=hechos};
+  $("#o-new",el).onclick=()=>{const c=llega(),a=asigna(c);if(a)toast(`${c.id} por ${c.can} asignado a ${a.n}`);else{cola.push(c);cola.sort((x,y)=>x.p.localeCompare(y.p))}draw()};
+  $("#o-as",el).addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const x=ases[+b.dataset.x];x.chats=x.chats.filter(c=>c.id!==b.dataset.id);hechos++;
+   const i=cola.findIndex(c=>c.a===x.a);if(i>=0){const c=cola.splice(i,1)[0];x.chats.push(c);toast(`Chat cerrado. ${c.id} pasa de la cola a ${x.n}`)}else toast("Chat cerrado y encuesta enviada");draw()});
+  draw();
+ }},
+/* ---------------- ÓRBITA ---------------- */
+{id:"orbita",hint:"Mueve tickets y mide tu foco",
+ render(el){
+  const COL=[["pend","Pendiente"],["curso","En curso"],["rev","En revisión"],["hecho","Hecho"]];
+  let tk=[{c:"SOP-118",t:"Ajustar reporte de vencimientos",p:"NexusTrack",e:"curso"},{c:"SOP-121",t:"Error al exportar Excel de citas",p:"Agenda y Turnos",e:"pend"},{c:"SOP-122",t:"Nuevo rol de auditor",p:"Archivo Digital",e:"pend"},{c:"ENT-014",t:"Acta de entrega fase 1",p:"Comanda",e:"rev"},{c:"SOP-109",t:"Respaldo semanal en el VPS",p:"Cloud",e:"hecho"}];
+  let seg=25*60,corre=false,reg=[];
+  el.innerHTML=`<div class="grid2" style="grid-template-columns:1fr"><div><p class="note" style="margin:0 0 10px">Toca un ticket para avanzarlo.</p><div class="kanban" id="b-k"></div></div>
+   <div class="panel sunk"><h4>Tiempo de foco</h4><div class="foco" id="b-t"></div><div class="row" style="margin:12px 0"><button class="btn pri" id="b-go">Iniciar</button><button class="btn" id="b-reg">Registrar 25 min</button></div><span class="label">Registro de hoy</span><div id="b-l"></div></div></div>`;
+  const draw=()=>{$("#b-k",el).innerHTML=COL.map(([k,t])=>`<div class="col"><h5>${t}</h5>${tk.filter(x=>x.e===k).map(x=>`<div class="ped" data-c="${x.c}"><b>${x.c}</b><span>${esc(x.t)}</span><span class="pill">${x.p}</span></div>`).join("")||'<div class="empty">—</div>'}</div>`).join("");
+   $("#b-t",el).textContent=`${pad(seg/60|0)}:${pad(seg%60)}`;$("#b-go",el).textContent=corre?"Pausar":"Iniciar";
+   $("#b-l",el).innerHTML=reg.length?reg.map(x=>`<div class="qitem"><span>${x[0]}</span><span>${x[1]}</span></div>`).join(""):'<div class="empty">Aún sin registros</div>'};
+  $("#b-k",el).addEventListener("click",e=>{const d=e.target.closest("[data-c]");if(!d)return;const x=tk.find(y=>y.c===d.dataset.c),i=COL.findIndex(c=>c[0]===x.e);if(i<COL.length-1){x.e=COL[i+1][0];draw();if(x.e==="hecho")toast(`${x.c} terminado`)}});
+  $("#b-go",el).onclick=()=>{corre=!corre;draw()};
+  const anota=()=>{const x=tk.find(y=>y.e==="curso")||tk[0];reg.unshift([x.c,"25 min"]);seg=25*60;corre=false;draw();toast(`25 min registrados en ${x.c}`)};
+  $("#b-reg",el).onclick=anota;
+  every(()=>{if(!corre)return;seg--;if(seg<=0)anota();else $("#b-t",el).textContent=`${pad(seg/60|0)}:${pad(seg%60)}`},1000);draw();
+ }},
 ];
 
-
-
 /* ---------- proyectos ---------- */
-const GIT={"days": {"2026-02-18": 3, "2026-02-19": 11, "2026-02-20": 7, "2026-02-21": 1, "2026-02-23": 2, "2026-02-24": 4, "2026-02-25": 1, "2026-03-05": 4, "2026-03-06": 6, "2026-03-07": 1, "2026-03-10": 1, "2026-03-12": 2, "2026-03-13": 1, "2026-03-17": 1, "2026-03-18": 3, "2026-03-19": 1, "2026-03-20": 2, "2026-03-21": 1, "2026-03-23": 2, "2026-03-24": 2, "2026-03-25": 12, "2026-03-31": 1, "2026-04-07": 6, "2026-04-08": 8, "2026-04-09": 3, "2026-04-13": 1, "2026-04-14": 9, "2026-04-15": 7, "2026-04-17": 3, "2026-04-18": 2, "2026-04-19": 1, "2026-04-20": 4, "2026-04-21": 9, "2026-04-22": 4, "2026-04-24": 7, "2026-04-25": 1, "2026-04-26": 5, "2026-04-27": 3, "2026-04-28": 9, "2026-04-29": 12, "2026-04-30": 1, "2026-05-02": 1, "2026-05-04": 9, "2026-05-05": 13, "2026-05-06": 5, "2026-05-07": 13, "2026-05-08": 5, "2026-05-09": 5, "2026-05-10": 2, "2026-05-11": 22, "2026-05-12": 12, "2026-05-13": 6, "2026-05-14": 5, "2026-05-15": 6, "2026-05-19": 8, "2026-05-20": 2, "2026-05-21": 2, "2026-05-22": 8, "2026-05-25": 23, "2026-05-26": 7, "2026-05-27": 2, "2026-05-28": 57, "2026-05-29": 65, "2026-06-01": 72, "2026-06-02": 52, "2026-06-03": 16, "2026-06-04": 10, "2026-06-05": 11, "2026-06-06": 19, "2026-06-09": 31, "2026-06-10": 11, "2026-06-11": 61, "2026-06-12": 15, "2026-06-16": 5, "2026-06-17": 5, "2026-06-18": 26, "2026-06-19": 6, "2026-06-21": 1, "2026-07-01": 1, "2026-07-10": 2, "2026-07-13": 15, "2026-07-14": 1, "2026-07-15": 7, "2026-07-16": 5, "2026-07-17": 4, "2026-07-20": 1, "2026-07-21": 5, "2026-07-22": 8, "2026-07-23": 9, "2026-07-24": 21, "2026-07-25": 2, "2026-07-27": 2, "2026-07-28": 13, "2026-07-29": 31, "2026-07-30": 16, "2026-07-31": 6, "2026-08-03": 1, "2026-08-04": 12, "2026-08-05": 20, "2026-08-10": 7, "2026-08-11": 29, "2026-08-12": 7, "2026-08-13": 22, "2026-08-16": 1, "2026-08-18": 1, "2026-08-19": 2, "2026-08-21": 6, "2026-08-22": 3, "2026-08-24": 11, "2026-08-25": 2, "2026-08-27": 4, "2026-08-29": 10, "2026-08-30": 11, "2026-08-31": 8, "2026-09-01": 19, "2026-09-02": 4, "2026-09-03": 31, "2026-09-04": 24, "2026-09-07": 4, "2026-09-08": 10, "2026-09-09": 24, "2026-09-10": 5, "2026-09-11": 21, "2026-09-12": 2, "2026-09-14": 20, "2026-09-15": 23, "2026-09-16": 12, "2026-09-17": 16, "2026-09-18": 2, "2026-09-21": 14, "2026-09-22": 4, "2026-09-23": 12, "2026-09-24": 13, "2026-09-25": 8, "2026-09-28": 6, "2026-09-29": 18, "2026-09-30": 6, "2026-10-01": 45, "2026-10-02": 17, "2026-10-03": 7, "2026-10-05": 16, "2026-10-06": 8, "2026-10-07": 9, "2026-10-08": 11, "2026-10-09": 3, "2026-10-12": 6, "2026-10-14": 2, "2026-10-15": 4, "2026-10-16": 2, "2026-10-19": 13, "2026-10-20": 18, "2026-10-21": 19, "2026-10-22": 1}, "repos": [["nexustrack-pqrsd", 752], ["nexus-crm", 186], ["nexus-aduanero", 147], ["nexus-cloud", 107], ["nexus-metricas", 94], ["nexus-control", 74], ["nexus-finance", 53], ["tablero-logistico", 46], ["nexus-eventia", 37], ["nexus-archivo", 26], ["movit-turno", 20], ["portal-ctp", 13], ["portal-pagos", 4], ["pagina-slc", 3], ["demos-clientes", 3], ["fluxia-turnos", 2], ["api-consultas-ctp", 1]]};
+const GIT={"days":{"2026-02-18":3,"2026-02-19":11,"2026-02-20":7,"2026-02-21":1,"2026-02-23":2,"2026-02-24":4,"2026-02-25":1,"2026-03-05":4,"2026-03-06":6,"2026-03-07":1,"2026-03-10":1,"2026-03-12":2,"2026-03-13":1,"2026-03-17":1,"2026-03-18":3,"2026-03-19":1,"2026-03-20":2,"2026-03-21":1,"2026-03-24":3,"2026-03-25":14,"2026-03-31":1,"2026-04-07":6,"2026-04-08":7,"2026-04-09":5,"2026-04-14":10,"2026-04-15":7,"2026-04-17":3,"2026-04-18":2,"2026-04-20":5,"2026-04-21":4,"2026-04-22":9,"2026-04-23":1,"2026-04-24":9,"2026-04-26":11,"2026-04-27":5,"2026-04-28":11,"2026-04-29":12,"2026-04-30":11,"2026-05-02":1,"2026-05-04":7,"2026-05-05":19,"2026-05-06":5,"2026-05-07":13,"2026-05-08":5,"2026-05-09":5,"2026-05-11":25,"2026-05-12":13,"2026-05-13":6,"2026-05-14":5,"2026-05-15":6,"2026-05-19":8,"2026-05-20":2,"2026-05-21":2,"2026-05-22":6,"2026-05-23":3,"2026-05-25":30,"2026-05-26":7,"2026-05-27":2,"2026-05-28":48,"2026-05-29":72,"2026-05-30":6,"2026-06-01":66,"2026-06-02":59,"2026-06-03":23,"2026-06-04":10,"2026-06-05":23,"2026-06-06":35,"2026-06-09":47,"2026-06-10":12,"2026-06-11":63,"2026-06-12":27,"2026-06-16":10,"2026-06-17":6,"2026-06-18":24,"2026-06-19":18,"2026-06-21":2,"2026-07-01":1,"2026-07-11":2,"2026-07-13":15,"2026-07-15":8,"2026-07-16":3,"2026-07-17":6,"2026-07-20":1,"2026-07-21":5,"2026-07-22":8,"2026-07-23":9,"2026-07-24":28,"2026-07-25":2,"2026-07-27":2,"2026-07-28":14,"2026-07-29":32,"2026-07-30":19,"2026-07-31":6,"2026-08-03":1,"2026-08-04":12,"2026-08-05":6,"2026-08-06":14,"2026-08-08":8,"2026-08-10":5,"2026-08-11":23,"2026-08-12":22,"2026-08-13":36,"2026-08-14":24,"2026-08-16":2,"2026-08-18":1,"2026-08-19":26,"2026-08-20":30,"2026-08-21":20,"2026-08-22":16,"2026-08-23":14,"2026-08-24":11,"2026-08-25":34,"2026-08-26":35,"2026-08-27":9,"2026-08-28":2,"2026-08-29":5,"2026-08-30":16,"2026-08-31":14,"2026-09-01":28,"2026-09-02":3,"2026-09-03":39,"2026-09-04":43,"2026-09-05":1,"2026-09-07":10,"2026-09-08":23,"2026-09-09":32,"2026-09-10":6,"2026-09-11":13,"2026-09-12":11,"2026-09-13":1,"2026-09-14":18,"2026-09-15":28,"2026-09-16":3,"2026-09-17":22,"2026-09-18":5,"2026-09-21":14,"2026-09-22":3,"2026-09-23":10,"2026-09-24":11,"2026-09-25":22,"2026-09-26":2,"2026-09-28":6,"2026-09-29":3,"2026-09-30":22,"2026-10-01":46,"2026-10-02":4,"2026-10-03":7,"2026-10-05":16,"2026-10-06":8,"2026-10-07":9,"2026-10-08":11,"2026-10-09":1,"2026-10-10":2,"2026-10-12":4,"2026-10-13":4,"2026-10-14":2,"2026-10-15":4,"2026-10-16":3,"2026-10-19":13,"2026-10-20":11,"2026-10-21":28,"2026-10-22":9,"2026-10-23":13,"2026-10-26":3,"2026-10-27":15,"2026-10-28":28,"2026-10-29":1,"2026-10-30":9,"2026-10-31":3,"2026-11-02":4,"2026-11-03":5,"2026-11-04":15,"2026-11-05":33,"2026-11-06":35,"2026-11-07":1,"2026-11-09":3,"2026-11-10":18,"2026-11-11":18,"2026-11-12":16,"2026-11-13":3,"2026-11-17":15,"2026-11-18":15,"2026-11-19":2,"2026-11-20":1,"2026-11-21":2,"2026-11-23":4,"2026-11-24":12,"2026-11-25":10,"2026-11-26":4,"2026-11-27":2,"2026-11-28":1,"2026-11-29":2,"2026-11-30":22,"2026-12-01":17,"2026-12-02":16,"2026-12-03":6,"2026-12-04":2,"2026-12-05":1,"2026-12-07":7,"2026-12-08":2,"2026-12-09":12},"repos":[["NexusTrack PQRSD",1029],["Nexus CRM",273],["Web Ferand",221],["Sistema Aduanero",161],["Nexus Cloud",125],["Nexus Métricas",111],["Agenda y Turnos",101],["Nexus Finance",76],["Control de Ingreso",76],["Archivo Digital",56],["Tablero Logístico",52],["Nexus Eventia",37]],"total":2395};
 const S=(id,files)=>files.map(([f,c])=>({src:`img/g/${id}-${f}.webp`,th:`img/t/${id}-${f}.webp`,cap:c,tall:/movil|invitacion/.test(f)}));
+const SECTORES={pub:"Atención ciudadana y tránsito",cc:"Contact center",log:"Logística",com:"Comercio y empresas"};
 const PROJECTS=[
- {id:"cloud",demo:"cloud",title:"Nexus Cloud · Cloud SLC",client:"SLC · Soluciones y Logísticas Confiables",badges:[["ok","En producción"],["acc","Autor principal"]],url:"cloud.slcsas.com",
-  desc:"Los archivos de la empresa en un solo lugar: carpetas con permisos por persona y grupo, versiones, papelera, enlaces públicos y soporte con tickets. La app de escritorio para Windows y macOS sincroniza una carpeta local y avisa en tiempo real quién tiene abierto cada archivo.",
-  points:["Bloqueo de archivos mientras alguien los edita desde el escritorio, con aviso en vivo por WebSockets.","App de escritorio en Flutter con autoactualización y sincronización por carpeta.","Multiempresa: cada cliente con su cuota de almacenamiento, usuarios, grupos y auditoría."],
-  stack:["Laravel 13","Reverb","Sanctum","Flutter","MariaDB","Docker"],
-  shots:S("cloud",[["01-panel","Panel de la empresa: archivos, carpetas, usuarios, equipos y actividad reciente"],["02-archivos","Explorador de carpetas con permisos y acciones por elemento"],["03-carpeta","Archivos bloqueados mientras otra persona los edita desde la app de escritorio"],["04-usuarios","Usuarios de la empresa y sus roles"],["05-equipos","Equipos con la app de escritorio, su versión y el último latido"],["06-actividad","Bitácora de actividad por archivo y usuario"]])},
- {id:"aduana",demo:"aduana",title:"Sistema Aduanero",client:"SLC · Tránsito aduanero internacional",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"aduanero · /operaciones",
-  desc:"Cada operación de transporte internacional agrupa sus documentos oficiales: la Carta de Porte (CPIC), de uno a diez Manifiestos de Carga (MCI) y, si es tránsito, la Declaración de Tránsito Aduanero (DTAI). Cada documento pasa por validación y su consecutivo oficial se asigna al enviarlo, no al crearlo.",
-  points:["Flujo Borrador → En validación → Aprobado o Devuelto, con auditoría de cada cambio.","Maestros de conductores, vehículos, remolques, contenedores y lugares que alimentan los formularios.","Documentos oficiales en PDF y reportes exportables a Excel."],
-  stack:["Laravel 12","Bootstrap 5","Turbo","Snappy / wkhtmltopdf","FPDI","Laravel Excel"],
-  shots:S("aduana",[["01-dashboard","Dashboard operativo: operaciones, aprobación, SLA y tendencia por documento"],["02-operaciones","Operaciones con su estado de validación"],["03-operacion","Detalle de una operación con su CPIC y sus MCI"],["04-nueva","Nueva operación: CPIC, MCI o DTAI"],["05-aduanas","Importaciones (DO) del módulo de aduanas"],["06-flota","Flota con los datos que exige el Ministerio de Transporte"],["07-vehiculos","Vehículos y transportistas"],["08-reportes","Reporte general de operaciones exportable a Excel y PDF"]])},
- {id:"control",demo:"control",title:"Nexus Control de Ingreso",client:"SLC · Control horario de agentes",badges:[["ok","En producción"],["acc","Autor principal"]],url:"control · /supervisor",
-  desc:"Cada agente marca su estado durante la jornada (disponible, descanso, almuerzo, capacitación) y el supervisor ve en vivo quién está conectado y quién incumple. Al llegar la hora de salida de la malla, el sistema cierra el día o aplica las horas extra preautorizadas.",
-  points:["Tablero en vivo con el tiempo de cada agente en su estado y alertas de SLA.","Cierre automático a la hora de la malla y horas extra autorizadas por el supervisor.","App de escritorio y API para detectar la señal del equipo y las desconexiones."],
-  stack:["Laravel","Reverb","Sanctum","Laravel Excel","DomPDF","Alpine.js"],
-  shots:S("control",[["01-dashboard","Dashboard operativo: conectados, estados, SLA y conexiones por hora"],["02-supervisor","Monitoreo en vivo del estado de cada agente"],["03-reportes","Reportes de adherencia y productividad"],["05-novedades","Gestión de novedades: permisos, incapacidades y salidas"],["06-mallas","Mallas horarias corporativas"],["07-usuarios","Usuarios con su última conexión y campaña"],["08-estados","Estados productivos y no productivos configurables"]])},
- {id:"pqrsd",demo:"pqrsd",title:"NexusTrack PQRSD",client:"Atención ciudadana · Entidades públicas y privadas",badges:[["ok","En producción"],["acc","Autor principal"]],url:"nexustrack · /dashboard",
+ {id:"comanda",demo:"comanda",luz:"#F97316",sec:["com"],title:"Nexus Comanda",client:"Pedidos para restaurantes · primer cliente: Rincón del Sabor Gourmet",badges:[["warn","En desarrollo"],["acc","Autor principal"]],url:"comanda · /panel",
+  desc:"Plataforma para que cada restaurante reciba pedidos sin intermediarios. El cliente escanea el QR, arma su pedido desde el celular, elige domicilio o mesa, paga con Bre-B o en efectivo y sigue su pedido en vivo. El restaurante lo gestiona en un tablero por estados y el domiciliario lo entrega desde su propia app.",
+  points:["Código consecutivo por restaurante (RSG-0142) para que cliente, cocina y domiciliario hablen del mismo pedido.","Validación del pago Bre-B antes de pasar a cocina y cobro marcado como pagado o por cobrar en la entrega.","Carta en PDF y códigos QR generados desde el catálogo, con la marca de cada restaurante."],
+  stack:["Laravel 13","PHP 8.4","Blade + Alpine","Spatie Permission","MySQL 8","Docker"],
+  tips:["Cada restaurante tiene su propio consecutivo, como RSG-0142. Así el cliente, la cocina y el domiciliario nombran el pedido igual.","El cliente no deja su teléfono: sigue su pedido y chatea con el restaurante desde el mismo enlace.","Un pago por Bre-B no entra a cocina hasta que alguien del restaurante lo valida."],
+  shots:S("comanda",[["01-inicio","Página del restaurante con su carta y su marca"],["02-panel","Panel en vivo: pedidos del día, ventas y pagos por validar"],["03-en-vivo","Tablero de pedidos por estado"],["04-cliente","Seguimiento del pedido desde el celular del cliente"],["05-domiciliario","App del domiciliario con lo que debe cobrar en cada entrega"]])},
+ {id:"pqrsd",demo:"pqrsd",luz:"#2563EB",sec:["pub"],title:"NexusTrack PQRSD",client:"Atención ciudadana · entidades públicas y privadas",badges:[["ok","En producción"],["acc","Autor principal"]],url:"nexustrack · /dashboard",
   desc:"Plataforma para radicar y gestionar peticiones, quejas, reclamos, sugerencias y denuncias. El ciudadano radica y consulta desde un portal público; la entidad asigna, transfiere y responde dentro de los plazos de ley, con trazabilidad completa.",
   points:["Plazos calculados en días hábiles según horarios y festivos de cada empresa.","Gestión documental: paso de expedientes a archivo central e histórico con tiempos de retención.","Multiempresa con roles, notificaciones por correo y SMS, y reportes en PDF y Excel."],
   stack:["Laravel 12","Spatie Permission","Reverb","Twilio","DomPDF","Laravel Excel"],
+  tips:["Es el repositorio donde más he trabajado este año: más de mil commits.","Los plazos se cuentan en días hábiles con los festivos y horarios de cada entidad, no con el calendario corrido.","En la demo, radica una solicitud y búscala después con su número."],
   shots:S("pqrsd",[["01-dashboard","Tablero general: tickets abiertos, en proceso, cerrados y vencimientos de SLA"],["02-tickets","Bandeja de tickets con filtros por estado, prioridad, SLA, canal y responsable"],["03-ticket","Detalle de un ticket: solicitante, trazabilidad, asignación, transferencia y reclasificación"],["04-gestion","Gestión documental: transferencia de expedientes a archivo central e histórico"],["05-horarios","Horarios laborales y días no hábiles que alimentan el cálculo de plazos"],["06-dependencias","Áreas, responsables y visibilidad en el portal público"],["07-portal-radicar","Portal ciudadano: radicación paso a paso"],["08-portal-consulta","Consulta del estado con número de ticket y contraseña"]])},
- {id:"crm",demo:"crm",title:"Nexus CRM Contact Center",client:"Operación de contact center",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"crm · /dashboard",
-  desc:"CRM para la operación diaria de un contact center: gestiones inbound y outbound por campaña con códigos de actividad, gestiones programadas desde Excel, descansos y TMO, cargas masivas de SMS, correo y llamadas, y tablero con mapa de calor.",
-  points:["Integrador de cargas masivas procesado en colas, sin bloquear al agente.","Probado con una copia de 487.000 gestiones en pruebas de carga.","Reportes de gestiones, descansos, calidad y telefonía en Excel y PDF."],
-  stack:["Laravel 13","Sanctum","Spatie Permission","PhpSpreadsheet","DomPDF","Playwright"],
-  shots:S("crm",[["01-dashboard","Dashboard de la operación: gestiones, TMO, finalización y reincidencia"],["03-personas","Base de ciudadanos con autorización de tratamiento de datos"],["04-campanias","Campañas con sus códigos de actividad"],["05-reportes","Reportes y métricas de gestiones inbound y outbound"]])},
- {id:"metricas",demo:"metricas",title:"Nexus Métricas",client:"BI de contact center",badges:[["ok","En producción"],["acc","Co-autor"]],url:"metricas · /executive/dashboard",
-  desc:"Plataforma de inteligencia de negocio que reúne los indicadores de gerencia, comercial, experiencia del cliente, operaciones e infraestructura, con pipeline comercial en tablero Kanban y salida a Power BI.",
-  points:["Pipeline comercial con arrastrar y soltar por etapa.","Disponibilidad de canales y servidores con semáforo por umbral.","Personalización completa del acceso y la plataforma con vista previa en vivo."],
-  stack:["Laravel","Livewire","ApexCharts","Spatie Permission","Laravel Excel","Power BI"],
-  shots:S("metricas",[["01-ejecutivo","Gerencia ejecutiva: presupuesto frente a real"],["02-comercial","Dashboard comercial del pipeline"],["03-pipeline","Pipeline comercial en tablero Kanban"],["06-infraestructura","Disponibilidad de infraestructura y uso de recursos"],["08-personalizacion","Personalización del acceso y la plataforma con vista previa"]])},
- {id:"turnos",demo:"turnos",title:"Mov_IT Turno",client:"Turnos y citas para atención al ciudadano",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"turno · /inicio",
+ {id:"turnos",demo:"turnos",luz:"#10B981",sec:["pub"],title:"Nexus Agenda y Turnos",client:"Turnos y citas para atención al ciudadano",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"turnos · /inicio",
   desc:"Kiosko de autogestión donde el ciudadano saca su turno, panel por ventanilla para llamar y atender, y pantalla pública que anuncia el llamado con sonido. Incluye agendamiento de citas en línea con cupos, horarios y festivos.",
   points:["Turnos preferenciales que pasan primero en la cola.","Pantallas por sede con video, banners y mensajes animados.","Perfiles con permisos por módulo y personalización de marca."],
   stack:["Laravel 13","Alpine.js","Tailwind v4","Turbo","SortableJS","QR"],
+  tips:["Saca un turno preferencial en la demo: se adelanta a los demás en la cola.","Cada sede tiene su propia pantalla con video, banners y el llamado animado."],
   shots:S("fluxia",[["01-inicio","Inicio del gestor: citas y turnos del día, sedes y ventanillas"],["02-citas","Listado de citas agendadas por sede y trámite"],["07-agendar","Agendamiento público de citas en cuatro pasos"],["08-kiosko","Turnero de autogestión para el ciudadano"],["03-atencion","Ventanillas disponibles para atención"],["04-sedes","Sedes con sus trámites y visibilidad"],["05-tramites","Catálogo de trámites por tipo"],["06-personalizacion","Personalización de marca con vista previa en vivo"],["09-visualizador","Pantallas visualizadoras por sede"]])},
- {id:"archivo",demo:"archivo",title:"Nexus Archivo · Patios y Grúas",client:"Expediente digital de tránsito",badges:[["acc","En desarrollo"],["acc","Autor principal"]],url:"archivo · /tablero",
+ {id:"crm",demo:"crm",luz:"#F59E0B",sec:["cc","pub"],title:"Nexus CRM Contact Center",client:"Operación de contact center",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"crm · /dashboard",
+  desc:"CRM para la operación diaria de un contact center: gestiones inbound y outbound por campaña con códigos de actividad, gestiones programadas desde Excel, descansos y TMO, cargas masivas de SMS, correo y llamadas, y tablero con mapa de calor.",
+  points:["Integrador de cargas masivas procesado en colas, sin bloquear al agente.","Probado con una copia de 487.000 gestiones en pruebas de carga.","Reportes de gestiones, descansos, calidad y telefonía en Excel y PDF."],
+  stack:["Laravel 13","Sanctum","Spatie Permission","PhpSpreadsheet","DomPDF","Playwright"],
+  tips:["Las cargas masivas de SMS, correo y llamadas corren en colas: el agente sigue trabajando mientras tanto.","Antes de salir a producción lo probé con una copia de 487.000 gestiones."],
+  shots:S("crm",[["01-dashboard","Dashboard de la operación: gestiones, TMO, finalización y reincidencia"],["03-personas","Base de ciudadanos con autorización de tratamiento de datos"],["04-campanias","Campañas con sus códigos de actividad"],["05-reportes","Reportes y métricas de gestiones inbound y outbound"]])},
+ {id:"omni",demo:"omni",luz:"#06B6D4",sec:["cc","pub"],title:"Nexus Omnicanal",client:"Atención por WhatsApp, Telegram y chat web",badges:[["ok","En producción"],["acc","Autor"]],url:"omnicanal · /consola",
+  desc:"Recibe las conversaciones del bot de WhatsApp, Telegram y el chat web, y cuando el ciudadano pide hablar con una persona, las reparte entre los asesores según el área y el cupo de cada uno. El asesor atiende en una consola en vivo y la gerencia ve tableros, encuestas y exportes.",
+  points:["Asignación automática por área y capacidad, con prioridades P1 a P4 y tiempo de espera estimado.","Agenda de citas leída del sistema de tránsito cada minuto, con recordatorios por WhatsApp.","API compatible con Power BI sobre métricas diarias precalculadas."],
+  stack:["Laravel 13","Reverb","Colas","Tailwind v4","Turbo","MariaDB"],
+  tips:["Cuando todos los asesores de un área están llenos, el chat espera en cola por prioridad y entra solo en cuanto alguien cierra uno.","Prueba la demo: llena el cupo de Multas y luego cierra un chat."],
+  shots:S("omni",[["01-tablero","Tablero de la operación: conversaciones, canales y tiempos"],["02-consola","Consola del asesor con las conversaciones en vivo"],["03-centro","Centro de control: asesores, cupos y colas por área"],["04-encuestas","Resultados de las encuestas de satisfacción"],["05-consola-oscura","Consola del asesor en tema oscuro"]])},
+ {id:"archivo",demo:"archivo",luz:"#16A34A",sec:["pub"],title:"Nexus Archivo Digital",client:"Expediente digital de tránsito",badges:[["warn","En desarrollo"],["acc","Autor principal"]],url:"archivo · /tablero",
   desc:"Los documentos se cargan e indexan por placa e identificación, se guardan inmutables con su huella SHA-256 y cada acción queda en una bitácora encadenada, donde cada registro incluye la huella del anterior. Si alguien altera un registro, la cadena lo delata.",
   points:["Búsqueda por placa, cédula, número de comparendo, IPAT o acuerdo de pago.","Tipos documentales con tiempos de retención y paso automático al histórico.","Matriz de permisos por rol y visor seguro con marca de agua."],
   stack:["Laravel 13","SHA-256","Flysystem S3","Spatie Permission","QR","Power BI"],
+  tips:["Cada registro de la bitácora guarda la huella del anterior. En la demo, altera uno y mira cómo se rompe la cadena.","El visor pone una marca de agua con el usuario y la hora para desanimar las capturas."],
   shots:S("archivo",[["02-tablero","Tablero de documentos, expedientes y consultas"],["03-buscar","Búsqueda por placa, identificación o número de documento"],["04-carga","Carga e indexación con reconocimiento del tipo de documento"],["05-auditoria","Auditoría encadenada con verificación de integridad"],["06-tipos","Tipos documentales y tiempos de retención"],["07-roles","Matriz de permisos por rol"],["08-personalizacion","Personalización de marca y pantallas de acceso"]])},
- {id:"pagos",demo:"pagos",title:"Portal de Pagos de Multas",client:"Organismo de tránsito · Zona virtual",badges:[["ok","En producción"],["warn","Mantenimiento y corrección"]],url:"zonavirtual · /home-public",
-  desc:"Zona virtual donde el ciudadano consulta su estado de cuenta por cédula o placa y paga sus comparendos en línea. Se conecta a una API propia que lee el sistema de tránsito en Oracle. Corregí en producción una falla que mostraba como pagadas multas que no lo estaban.",
-  points:["Diagnóstico de la falla con un simulador de la API y copia de la base, sin tocar producción.","API REST de solo lectura sobre Oracle (OCI8).","Despliegue con respaldo y reversión documentada."],
-  stack:["Laravel 10","Oracle OCI8","API REST","Livewire Tables","Guzzle"],
-  shots:S("pagos",[["01-inicio","Consulta pública de estado de cuenta por cédula o placa"],["02-ingreso","Ingreso a la zona virtual"]])},
- {id:"finance",demo:"finance",title:"Nexus Finance",client:"Venta de celulares a crédito",badges:[["warn","MVP"],["acc","Autor principal"]],url:"finance · /admin/dashboard",
+ {id:"cloud",demo:"cloud",luz:"#0EA5E9",sec:["log"],title:"Nexus Cloud",client:"SLC · Soluciones y Logísticas Confiables",badges:[["ok","En producción"],["acc","Autor principal"]],url:"cloud.slcsas.com",
+  desc:"Los archivos de la empresa en un solo lugar: carpetas con permisos por persona y grupo, versiones, papelera, enlaces públicos y soporte con tickets. La app de escritorio para Windows y macOS sincroniza una carpeta local y avisa en tiempo real quién tiene abierto cada archivo.",
+  points:["Bloqueo de archivos mientras alguien los edita desde el escritorio, con aviso en vivo por WebSockets.","App de escritorio en Flutter con autoactualización y sincronización por carpeta.","Multiempresa: cada cliente con su cuota de almacenamiento, usuarios, grupos y auditoría."],
+  stack:["Laravel 13","Reverb","Sanctum","Flutter","MariaDB","Docker"],
+  tips:["Si alguien abre un archivo desde la app de escritorio, los demás lo ven bloqueado al instante.","La app de escritorio se actualiza sola en Windows y macOS."],
+  shots:S("cloud",[["01-panel","Panel de la empresa: archivos, carpetas, usuarios, equipos y actividad reciente"],["02-archivos","Explorador de carpetas con permisos y acciones por elemento"],["03-carpeta","Archivos bloqueados mientras otra persona los edita desde la app de escritorio"],["04-usuarios","Usuarios de la empresa y sus roles"],["05-equipos","Equipos con la app de escritorio, su versión y el último latido"],["06-actividad","Bitácora de actividad por archivo y usuario"]])},
+ {id:"aduana",demo:"aduana",luz:"#DC2626",sec:["log"],title:"Sistema Aduanero",client:"SLC · Tránsito aduanero internacional",badges:[["ok","En producción"],["acc","Desarrollo full stack"]],url:"aduanero · /operaciones",
+  desc:"Cada operación de transporte internacional agrupa sus documentos oficiales: la Carta de Porte (CPIC), de uno a diez Manifiestos de Carga (MCI) y, si es tránsito, la Declaración de Tránsito Aduanero (DTAI). Cada documento pasa por validación y su consecutivo oficial se asigna al enviarlo, no al crearlo.",
+  points:["Flujo Borrador → En validación → Aprobado o Devuelto, con auditoría de cada cambio.","Maestros de conductores, vehículos, remolques, contenedores y lugares que alimentan los formularios.","Documentos oficiales en PDF y reportes exportables a Excel."],
+  stack:["Laravel 12","Bootstrap 5","Turbo","Snappy / wkhtmltopdf","FPDI","Laravel Excel"],
+  tips:["El consecutivo oficial se asigna al enviar el documento, no al crearlo, para que un borrador descartado no deje huecos."],
+  shots:S("aduana",[["01-dashboard","Dashboard operativo: operaciones, aprobación, SLA y tendencia por documento"],["02-operaciones","Operaciones con su estado de validación"],["03-operacion","Detalle de una operación con su CPIC y sus MCI"],["04-nueva","Nueva operación: CPIC, MCI o DTAI"],["05-aduanas","Importaciones (DO) del módulo de aduanas"],["06-flota","Flota con los datos que exige el Ministerio de Transporte"],["07-vehiculos","Vehículos y transportistas"],["08-reportes","Reporte general de operaciones exportable a Excel y PDF"]])},
+ {id:"control",demo:"control",luz:"#8B5CF6",sec:["cc","log"],title:"Nexus Control de Ingreso",client:"SLC · Control horario de agentes",badges:[["ok","En producción"],["acc","Autor principal"]],url:"control · /supervisor",
+  desc:"Cada agente marca su estado durante la jornada (disponible, descanso, almuerzo, capacitación) y el supervisor ve en vivo quién está conectado y quién incumple. Al llegar la hora de salida de la malla, el sistema cierra el día o aplica las horas extra preautorizadas.",
+  points:["Tablero en vivo con el tiempo de cada agente en su estado y alertas de SLA.","Cierre automático a la hora de la malla y horas extra autorizadas por el supervisor.","App de escritorio y API para detectar la señal del equipo y las desconexiones."],
+  stack:["Laravel","Reverb","Sanctum","Laravel Excel","DomPDF","Alpine.js"],
+  tips:["Si un agente se pasa del tiempo de descanso, el supervisor lo ve en rojo sin recargar la página."],
+  shots:S("control",[["01-dashboard","Dashboard operativo: conectados, estados, SLA y conexiones por hora"],["02-supervisor","Monitoreo en vivo del estado de cada agente"],["03-reportes","Reportes de adherencia y productividad"],["05-novedades","Gestión de novedades: permisos, incapacidades y salidas"],["06-mallas","Mallas horarias corporativas"],["07-usuarios","Usuarios con su última conexión y campaña"],["08-estados","Estados productivos y no productivos configurables"]])},
+ {id:"metricas",demo:"metricas",luz:"#EC4899",sec:["cc"],title:"Nexus Métricas",client:"Inteligencia de negocio para contact center",badges:[["ok","En producción"],["acc","Co-autor"]],url:"metricas · /executive/dashboard",
+  desc:"Plataforma de inteligencia de negocio que reúne los indicadores de gerencia, comercial, experiencia del cliente, operaciones e infraestructura, con pipeline comercial en tablero Kanban y salida a Power BI.",
+  points:["Pipeline comercial con arrastrar y soltar por etapa.","Disponibilidad de canales y servidores con semáforo por umbral.","Personalización completa del acceso y la plataforma con vista previa en vivo."],
+  stack:["Laravel","Livewire","ApexCharts","Spatie Permission","Laravel Excel","Power BI"],
+  tips:["En la demo puedes arrastrar oportunidades entre etapas del pipeline."],
+  shots:S("metricas",[["01-ejecutivo","Gerencia ejecutiva: presupuesto frente a real"],["02-comercial","Dashboard comercial del pipeline"],["03-pipeline","Pipeline comercial en tablero Kanban"],["06-infraestructura","Disponibilidad de infraestructura y uso de recursos"],["08-personalizacion","Personalización del acceso y la plataforma con vista previa"]])},
+ {id:"finance",demo:"finance",luz:"#14B8A6",sec:["com"],title:"Nexus Finance",client:"Venta de celulares a crédito",badges:[["warn","MVP"],["acc","Autor principal"]],url:"finance · /admin/dashboard",
   desc:"Plataforma para comercios que venden celulares a crédito: registra clientes y equipos, genera el plan de cuotas, controla la mora y, cuando corresponde, restringe el equipo Android a distancia. El desbloqueo se hace con un código que emite el servidor.",
   points:["Plan de cuotas automático con intereses, días de gracia y bloqueo tras mora.","Comandos al equipo por Firebase Cloud Messaging y aprovisionamiento por QR.","Multiempresa con auditoría de cada operación."],
   stack:["Laravel","Firebase FCM","Android","Flutter","Chart.js","Sanctum"],
+  tips:["El equipo solo se desbloquea con un código que emite el servidor; no hay una clave fija que se pueda filtrar."],
   shots:S("finance",[["01-dashboard","Dashboard: cartera, recaudo, equipos activos y bloqueados"],["02-creditos","Créditos con su estado y plan de cuotas"],["03-credito","Detalle de crédito: cuotas, pagos y saldo"],["04-equipos","Dispositivos Android administrados con su estado"],["06-clientes","Clientes del comercio"],["08-aprovisionamiento","Aprovisionamiento del equipo por código QR"]])},
- {id:"eventia",demo:"eventia",title:"Nexus Eventia",client:"Invitaciones digitales",badges:[["ok","En producción"],["acc","Autor principal"]],url:"eventia · /dashboard",
+ {id:"eventia",demo:"eventia",luz:"#E11D48",sec:["com"],title:"Nexus Eventia",client:"Invitaciones digitales",badges:[["ok","En producción"],["acc","Autor principal"]],url:"eventia · /dashboard",
   desc:"El organizador crea el evento, elige uno de 20 diseños, registra a sus invitados con sus cupos y comparte por WhatsApp un enlace personal. Cada invitado abre su sobre, confirma, pide cupos adicionales o descarga su invitación, y todo queda en el panel con estadísticas.",
   points:["Invitación personal con sobre animado, cuenta regresiva, mapa y QR.","Vista previa en celular, portátil y pantalla grande antes de compartir.","Validación de cupos adicionales y registros de personas que no estaban en la lista."],
   stack:["Laravel","Tailwind v4","QR","DomPDF","PhpSpreadsheet"],
+  tips:["Cambia el diseño en la demo y confirma la asistencia: el panel del organizador se actualiza enseguida."],
   shots:S("eventia",[["01-dashboard","Panel del organizador: eventos, invitados y respuestas recientes"],["07-invitacion-boda","Invitación personal de boda abierta en el celular"],["02-evento","Resumen del evento con estadísticas y enlace para compartir"],["03-invitados","Invitados con cupos, estado y validación de cupos adicionales"],["08-invitacion-infantil","Invitación infantil con su tema propio"],["06-dispositivos","Vista previa de la invitación en distintos dispositivos"],["09-pagina-evento","Página pública del evento para buscar la invitación o registrarse"]])},
- {id:"tablero",demo:"tablero",title:"Tablero Logístico",client:"Organismo de tránsito · Logística",badges:[["ok","En producción"],["acc","Autor principal"]],url:"",
+ {id:"pagos",demo:"pagos",luz:"#0891B2",sec:["pub"],title:"Portal de Pagos de Multas",client:"Organismo de tránsito · zona virtual",badges:[["ok","En producción"],["warn","Mantenimiento y corrección"]],url:"zonavirtual · /home-public",
+  desc:"Zona virtual donde el ciudadano consulta su estado de cuenta por cédula o placa y paga sus comparendos en línea. Se conecta a una API propia que lee el sistema de tránsito en Oracle. Corregí en producción una falla que mostraba como pagadas multas que no lo estaban.",
+  points:["Diagnóstico de la falla con un simulador de la API y copia de la base, sin tocar producción.","API REST de solo lectura sobre Oracle (OCI8).","Despliegue con respaldo y reversión documentada."],
+  stack:["Laravel 10","Oracle OCI8","API REST","Livewire Tables","Guzzle"],
+  tips:["La falla que corregí mostraba multas como pagadas sin estarlo. La reproduje con un simulador de la API, sin tocar producción."],
+  shots:S("pagos",[["01-inicio","Consulta pública de estado de cuenta por cédula o placa"],["02-ingreso","Ingreso a la zona virtual"]])},
+ {id:"tablero",demo:"tablero",luz:"#64748B",sec:["pub","log"],title:"Tablero Logístico",client:"Organismo de tránsito · logística",badges:[["ok","En producción"],["acc","Autor principal"]],url:"",
   desc:"Tablero para el área de logística de un organismo de tránsito: traslados de cuenta de vehículos entre ciudades, planillas de mensajería, impresión de placas por lotes y auditoría de cada movimiento, con filtros y exportación a Excel.",
   points:["Historial de contacto y resultado por traslado.","Lotes de impresión y auditoría de placas.","Festivos y horarios de recorrido para planear entregas."],
-  stack:["Laravel","Tailwind v4","PhpSpreadsheet","MySQL 8","Docker"],shots:[]},
+  stack:["Laravel","Tailwind v4","PhpSpreadsheet","MySQL 8","Docker"],
+  tips:["Este sistema maneja datos reales de ciudadanos, por eso aquí solo hay demo, sin capturas."],shots:[]},
+ {id:"orbita",demo:"orbita",luz:"#5F44FB",sec:["com"],title:"Nexus Órbita",client:"Gestión de mis propios proyectos de software",badges:[["warn","En desarrollo"],["acc","Autor principal"]],url:"",
+  desc:"La herramienta con la que llevo mi trabajo: proyectos y clientes, actas de entrega, tickets de soporte en tablero Kanban, registro de lo hecho con los commits enlazados y tiempo de foco. Tiene app de escritorio y widgets en el escritorio de macOS.",
+  points:["Cada ticket se enlaza con los commits que lo resolvieron.","Temporizador de foco que deja el tiempo registrado en el ticket.","App de escritorio en Tauri sobre la misma API."],
+  stack:["Laravel 13 (API)","Tauri 2","React","TypeScript"],
+  tips:["Es mi herramienta interna, por eso solo hay demo. Inicia el temporizador y mueve un ticket."],shots:[]},
 ];
 const PORTALS=[
+ {title:"Ferand Solutions",kicker:"ferandsolutions.com",link:"https://ferandsolutions.com/",desc:"El sitio de mi empresa de software a la medida: servicios, proyectos y contacto, con la identidad de Ferand y versión móvil cuidada.",
+  stack:["Laravel 13","Tailwind","Alpine.js","Vite","Docker"],shots:S("ferand",[["01-inicio","Portada de ferandsolutions.com"],["02-movil","Versión móvil del sitio"]])},
  {title:"Portal Consorcio Tránsito Palmira",kicker:"consorcioctp.com",link:"https://consorcioctp.com",desc:"Reemplacé el WordPress del organismo por un portal y un CMS propios. El equipo publica noticias, trámites, tarifas y formatos con un editor visual, y el sitio sirve imágenes optimizadas para cada pantalla. Incluye un migrador automático desde WordPress.",
   stack:["Laravel 13","TipTap","WebP","Turbo","Tailwind v4"],shots:S("ctp",[["01-inicio","Portada del portal institucional"],["02-tramites","Trámites para vehículos con buscador"],["03-tarifas","Tarifas vigentes con filtros"],["06-movil","Versión móvil de la portada"]])},
  {title:"Sitio web de SLC",kicker:"Soluciones y Logísticas Confiables",link:"",desc:"Sitio corporativo con panel de administración para la empresa de logística, con servicios, alianzas y formulario de cotización, más la página de mantenimiento que se muestra durante los despliegues.",
@@ -880,7 +1092,7 @@ document.addEventListener("keydown",e=>{if(!$("#lb").open)return;if(e.key==="Arr
 
 function projectHTML(p){
   const hasShots=p.shots.length>0;
-  return `<article class="proj" id="${p.id}">
+  return `<article class="proj" id="${p.id}" style="--l:${p.luz};--luz:${p.luz}">
    <div>
     <div class="badges">${p.badges.map(([c,t])=>`<span class="badge ${c}">${t}</span>`).join("")}</div>
     <h3>${esc(p.title)}</h3><div class="client">${esc(p.client)}</div>
@@ -889,22 +1101,23 @@ function projectHTML(p){
     <div class="stack">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
    </div>
    <div class="viewer">
-    <div class="tabs" role="tablist">${hasShots?`<button role="tab" aria-selected="true" data-v="shots">Capturas reales</button>`:""}<button role="tab" aria-selected="${!hasShots}" data-v="demo">Demo interactiva</button></div>
+    <div class="tabs" role="tablist">${hasShots?`<button role="tab" aria-selected="true" data-v="shots">Capturas</button>`:""}<button role="tab" aria-selected="${!hasShots}" data-v="demo">Demo interactiva</button></div>
     ${hasShots?`<div class="pane-shots">
-      <div class="vmeta">Capturas reales · datos de prueba · ${p.shots.length} pantallas</div>
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>${esc(p.url)}</span><button data-zoom>${SVG.zoom} Ampliar</button></div>
+      <div class="vmeta">${p.shots.length} pantallas del sistema real con datos de prueba</div>
+      <div class="frame cut cut-luz"><div class="frame-in cut"><div class="chrome"><i></i><i></i><i></i><span>${esc(p.url)}</span><button data-zoom>${SVG.zoom} Ampliar</button></div>
         <div class="shot"><img loading="lazy" decoding="async" alt=""></div>
         ${p.shots.length>1?`<button class="arrow l" aria-label="Anterior" data-step="-1">${SVG.l}</button><button class="arrow r" aria-label="Siguiente" data-step="1">${SVG.r}</button>`:""}
-      </div>
+      </div></div>
       <div class="cap"><b></b><span></span></div>
       <div class="thumbs">${p.shots.map((s,i)=>`<button data-i="${i}" aria-label="Captura ${i+1}: ${esc(s.cap)}"><img loading="lazy" src="${s.th}" alt=""></button>`).join("")}</div>
     </div>`:""}
     <div class="pane-demo" ${hasShots?"hidden":""}>
       <div class="vmeta">Réplica funcional con datos ficticios</div>
-      <div class="demo-box"><div class="demo-bar"><span>Demo interactiva</span><span class="mono">${esc(DEMOS[p.demo].hint)}</span></div><div class="demo"></div></div>
+      <div class="demo-box"><div class="demo-bar"><span>${esc(p.title)}</span><span>${esc(DEMOS[p.demo].hint)}</span></div><div class="demo"></div></div>
     </div>
    </div></article>`;
 }
+let demoActiva=null;
 function wire(el,p){
   let i=0;const show=k=>{i=(k+p.shots.length)%p.shots.length;const s=p.shots[i],img=$(".shot img",el);img.src=s.src;img.alt=s.cap;$(".shot",el).classList.toggle("tall",s.tall);
     $(".cap b",el).textContent=`${i+1}/${p.shots.length}`;$(".cap span",el).textContent=s.cap;
@@ -914,38 +1127,101 @@ function wire(el,p){
       if(t.dataset.i!==undefined){show(+t.dataset.i);const b=t;b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.offsetLeft-40,behavior:"smooth"})}
       else if(t.dataset.step)show(i+ +t.dataset.step);else openLB(p.shots,i)});}
   const demoEl=()=>$(".demo",el);
-  const runDemo=()=>{cleanups.forEach(f=>f());cleanups=[];$$(".demo").forEach(d=>{if(d!==demoEl())d.innerHTML='<p class="demo-hint">Abre la pestaña de nuevo para reiniciar la demo.</p>'});
-    const d=demoEl(),n=d.cloneNode(false);d.replaceWith(n);DEMOS[p.demo].render(n)};
+  const runDemo=()=>{cleanups.forEach(f=>f());cleanups=[];$$(".demo").forEach(d=>{if(d!==demoEl()&&d.childElementCount)d.innerHTML='<p class="demo-hint">Toca «Demo interactiva» para volver a abrirla.</p>'});
+    const d=demoEl(),n=d.cloneNode(false);d.replaceWith(n);demoActiva=p.id;DEMOS[p.demo].render(n)};
+  el.abrirDemo=()=>{const b=$('.tabs [data-v="demo"]',el);b.click()};
   $$(".tabs button",el).forEach(b=>b.onclick=()=>{$$(".tabs button",el).forEach(x=>x.setAttribute("aria-selected",x===b));
     const v=b.dataset.v;if($(".pane-shots",el))$(".pane-shots",el).hidden=v!=="shots";$(".pane-demo",el).hidden=v!=="demo";if(v==="demo")runDemo()});
-  if(!p.shots.length){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();runDemo()}},{rootMargin:"200px"});io.observe(el)}
+  if(!p.shots.length){new IntersectionObserver(es=>{if(es[0].isIntersecting&&demoActiva!==p.id)runDemo()},{threshold:.45}).observe($(".viewer",el))}
 }
 $("#projects").innerHTML=PROJECTS.map(projectHTML).join("");
 PROJECTS.forEach(p=>wire($("#"+p.id),p));
-$("#jump").innerHTML=PROJECTS.map(p=>`<a href="#${p.id}">${esc(p.title.split(" · ")[0])}</a>`).join("")+`<a href="#portales">Portales web</a>`;
+$("#k-sis").textContent=PROJECTS.length;
+
+/* filtro por sector e índice */
+let sector="todos";
+function filtrar(s){sector=s;
+  $("#filtro").innerHTML=[["todos","Todos",PROJECTS.length],...Object.entries(SECTORES).map(([k,v])=>[k,v,PROJECTS.filter(p=>p.sec.includes(k)).length])]
+    .map(([k,v,n])=>`<button aria-pressed="${k===s}" data-s="${k}">${v}<span class="n">${n}</span></button>`).join("");
+  const vis=PROJECTS.filter(p=>s==="todos"||p.sec.includes(s));
+  PROJECTS.forEach(p=>$("#"+p.id).hidden=!vis.includes(p));
+  $("#indice").innerHTML=vis.map(p=>`<li><a href="#${p.id}" style="--l:${p.luz}"><b>${esc(p.title)}</b><span>${esc(p.client)}</span></a></li>`).join("");
+  $("#sin-res").hidden=vis.length>0;
+}
+$("#filtro").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)filtrar(b.dataset.s)});
+filtrar("todos");
+
+/* portales */
 $("#portals").innerHTML=PORTALS.map((p,k)=>`<article class="portal"><div class="pimg" data-p="${k}" data-i="0"><img loading="lazy" src="${p.shots[0].src}" alt="${esc(p.shots[0].cap)}"></div>
-  <div class="pbody"><span class="eyebrow">${p.link?`<a href="${p.link}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(p.kicker)} ↗</a>`:esc(p.kicker)}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+  <div class="pbody">${p.link?`<a class="enlace" href="${p.link}" target="_blank" rel="noopener">${esc(p.kicker)}</a>`:`<span class="kicker">${esc(p.kicker)}</span>`}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
   <div class="stack" style="margin-top:6px">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
   ${p.shots.length>1?`<div class="more">${p.shots.map((s,i)=>`<button data-p="${k}" data-i="${i}" aria-label="${esc(s.cap)}"><img loading="lazy" src="${s.th}" alt=""></button>`).join("")}</div>`:""}</div></article>`).join("");
 $("#portals").addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(t)openLB(PORTALS[+t.dataset.p].shots,+t.dataset.i)});
 
 /* ---------- actividad git ---------- */
-(function(){const days=GIT.days,start=new Date("2026-02-16T00:00:00"),end=new Date("2026-10-25T00:00:00");
-  const max=Math.max(...Object.values(days));const lvl=n=>!n?0:n<=Math.ceil(max*.12)?1:n<=Math.ceil(max*.3)?2:n<=Math.ceil(max*.55)?3:4;
+(function(){const days=GIT.days,start=new Date("2026-02-16T00:00:00"),end=new Date("2026-12-14T00:00:00"),hoy=new Date();
+  const max=Math.max(...Object.values(days));const lvl=n=>!n?0:n<=Math.ceil(max*.1)?1:n<=Math.ceil(max*.25)?2:n<=Math.ceil(max*.5)?3:4;
   const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];let html="",d=new Date(start),lastM=-1;
-  while(d<end){const m=d.getMonth();html+=`<em>${m!==lastM&&d.getDate()<=7?M[m]:""}</em>`;if(m!==lastM&&d.getDate()<=7)lastM=m;
-    for(let k=0;k<7;k++){const key=d.toISOString().slice(0,10),n=days[key]||0,fut=d>new Date();html+=`<i data-l="${fut?0:lvl(n)}" data-d="${key}" data-n="${n}" ${fut?'style="opacity:.35"':""}></i>`;d.setDate(d.getDate()+1)}}
-  $("#heat").innerHTML=html;$("#git-range").textContent="feb → oct";
-  $("#heat").addEventListener("mouseover",e=>{const t=e.target.closest("i[data-d]");if(!t)return;const [y,mo,da]=t.dataset.d.split("-");$("#heat-tip").textContent=`${+da} ${M[+mo-1]} · ${t.dataset.n} commit${t.dataset.n==="1"?"":"s"}`});
-  $("#repos").innerHTML=GIT.repos.slice(0,10).map(([n,c])=>`<span class="chip">${esc(n)} · <b>${c}</b></span>`).join("");
+  const key=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+  while(d<end){const m=d.getMonth(),nuevoMes=m!==lastM&&d.getDate()<=7;html+=`<em>${nuevoMes?M[m]:""}</em>`;if(nuevoMes)lastM=m;
+    for(let k=0;k<7;k++){const kk=key(d),n=days[kk]||0,fut=d>hoy;html+=`<i data-l="${fut?0:lvl(n)}" data-d="${kk}" data-n="${n}" ${fut?'style="opacity:.35"':""}></i>`;d.setDate(d.getDate()+1)}}
+  $("#heat").innerHTML=html;$("#git-range").textContent=`${GIT.total.toLocaleString("es-CO")} commits de febrero a diciembre`;
+  const tip=e=>{const t=e.target.closest("i[data-d]");if(!t)return;const [y,mo,da]=t.dataset.d.split("-");$("#heat-tip").textContent=`${+da} de ${M[+mo-1]}: ${t.dataset.n} commit${t.dataset.n==="1"?"":"s"}`};
+  $("#heat").addEventListener("mouseover",tip);$("#heat").addEventListener("click",tip);
+  $("#repos").innerHTML=GIT.repos.slice(0,12).map(([n,c])=>`<span class="chip">${esc(n)} <b>${c.toLocaleString("es-CO")}</b></span>`).join("");
+  const w=$(".heat-wrap");w.scrollLeft=w.scrollWidth;
+  const k=$("#k-commits"),fin=GIT.total;
+  if(quieto())k.textContent=fin.toLocaleString("es-CO");
+  else{const t0=performance.now();const paso=t=>{const x=Math.min(1,(t-t0)/1400),v=Math.round(fin*(1-Math.pow(1-x,3)));k.textContent=v.toLocaleString("es-CO");if(x<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)}
+})();
+
+/* ---------- Tilo en el inicio ---------- */
+(function(){
+  const dicho=$("#dicho"),ops=$("#opciones");let tw;
+  const habla=(txt,botones)=>{clearTimeout(tw);const th=$("#tilo-hero");
+    ops.innerHTML=botones.map(([k,t,n])=>`<button data-go="${k}">${t}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("");
+    if(quieto()){dicho.textContent=txt;return}
+    th.dataset.estado="hablando";let i=0;const paso=()=>{i+=2;dicho.innerHTML=esc(txt.slice(0,i))+'<span class="cursor"></span>';if(i<txt.length)tw=setTimeout(paso,18);else th.dataset.estado="reposo"};paso()};
+  const cuenta=k=>PROJECTS.filter(p=>p.sec.includes(k)).length;
+  const inicio=()=>habla("Hola, soy Tilo, el asistente de Ferand Solutions. Te acompaño por los sistemas de Iván. ¿Qué tipo de proyecto te interesa?",
+    [...Object.entries(SECTORES).map(([k,v])=>[k,v,cuenta(k)]),["todos","Ver todos",PROJECTS.length]]);
+  ops.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const k=b.dataset.go;
+    if(k==="volver"){inicio();return}
+    filtrar(k);$("#sistemas").scrollIntoView({behavior:quieto()?"auto":"smooth"});
+    const p=PROJECTS.find(x=>k==="todos"||x.sec.includes(k));
+    habla(k==="todos"?`Ahí están los ${PROJECTS.length}. Abajo a la derecha te voy contando detalles de cada uno.`:`Filtré ${SECTORES[k].toLowerCase()}. Empieza por ${p.title}; abajo a la derecha te cuento detalles mientras bajas.`,[["volver","Elegir otro sector"]])});
+  setTimeout(()=>{$("#tilo-hero").dataset.estado="reposo"},2800);
+  inicio();
+})();
+
+/* ---------- Tilo flotante ---------- */
+(function(){
+  const fl=$("#flota"),bur=$("#burbuja"),ti=$("#tilo-flota");let actual=null,idx=0,silencio=false,cerrado=false;
+  try{silencio=localStorage.getItem("tilo-silencio")==="1"}catch(e){}
+  const pinta=()=>{if(!actual)return;$("#b-sis").textContent=actual.title;$("#b-txt").textContent=actual.tips[idx%actual.tips.length];
+    $("#b-otro").hidden=actual.tips.length<2;fl.style.setProperty("--luz",actual.luz);ti.style.setProperty("--tilo-luz",actual.luz)};
+  const abre=()=>{if(!actual)return;bur.hidden=false;cerrado=false;pinta();tiloEstado("hablando",1200)};
+  new IntersectionObserver(es=>es.forEach(e=>fl.classList.toggle("ver",!e.isIntersecting)),{threshold:0}).observe($(".hero"));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const p=PROJECTS.find(x=>x.id===e.target.id);if(!p||p===actual)return;
+    actual=p;idx=0;ti.style.setProperty("--tilo-luz",p.luz);if(!silencio&&!cerrado)abre();else pinta()})},{rootMargin:"-45% 0px -45% 0px"});
+  PROJECTS.forEach(p=>io.observe($("#"+p.id)));
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){actual=null;bur.hidden=true}},{rootMargin:"-45% 0px -45% 0px"}).observe($("#portales"));
+  $("#flota-btn").onclick=()=>{if(!bur.hidden){bur.hidden=true;return}
+    if(!actual){bur.hidden=false;$("#b-sis").textContent="";$("#b-txt").textContent="Baja hasta un sistema y te cuento algo que no se ve en las capturas.";$("#b-otro").hidden=$("#b-demo").hidden=true;return}
+    silencio=false;try{localStorage.removeItem("tilo-silencio")}catch(e){}$("#b-demo").hidden=false;abre()};
+  $("#b-x").onclick=()=>{bur.hidden=true;cerrado=true};
+  $("#b-otro").onclick=()=>{idx++;pinta();tiloEstado("hablando",900)};
+  $("#b-demo").onclick=()=>{if(!actual)return;const el=$("#"+actual.id);el.abrirDemo();$(".viewer",el).scrollIntoView({behavior:quieto()?"auto":"smooth",block:"center"})};
+  $("#b-sil").onclick=()=>{silencio=true;bur.hidden=true;try{localStorage.setItem("tilo-silencio","1")}catch(e){}};
 })();
 
 /* ---------- tema y copiar ---------- */
 (function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("tema")}catch(e){}if(t)r.dataset.theme=t;
   $("#theme").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("tema",r.dataset.theme)}catch(e){}}})();
-$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.copy),txt=el.textContent;
-  const sel=()=>{const rg=document.createRange();rg.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(rg);toast("Texto seleccionado: cópialo con Ctrl+C")};
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const txt=b.dataset.copy;
+  const sel=()=>{const el=b.previousElementSibling,rg=document.createRange();rg.selectNodeContents(el.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(rg);toast("Correo seleccionado: cópialo con Ctrl+C")};
   try{navigator.clipboard.writeText(txt).then(()=>toast("Copiado: "+txt),sel)}catch(e){sel()}}));
+
 </script>
 </body>
 </html>
